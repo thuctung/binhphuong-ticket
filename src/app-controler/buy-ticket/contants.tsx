@@ -39,3 +39,6 @@ export const getImageProduct = (product: ProductBanaType) => {
   }
   return `/${site_code}/cap.jpg`;
 };
+
+export const toMapByCode = <T extends { code: string }>(list: T[] = []): Map<string, T> =>
+  new Map(list.map((item) => [item.code, item]));

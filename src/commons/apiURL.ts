@@ -103,6 +103,8 @@ export const UPDATE_PRODUCT_PRICES = "/api/auth/admin/products/sync-product/upda
 
 export const UPDATE_AGENT_PRICE_AND_TYPE = "/api/auth/admin/products/update-price-agent";
 
+export const GET_PRODUCT_BY_SITE = "/api/auth/admin/products/get-list-by-site";
+
 export const GET_PRODUCT_FILTER = "/api/auth/admin/products/get-list-filter";
 
 export const GET_PRICE_AGENT_DEFAULT = "/api/auth/admin/products/get-agent-price-default";

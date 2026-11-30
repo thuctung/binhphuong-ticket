@@ -40,6 +40,7 @@ import ProductCard from "./components/ProductCard";
 import SummaryCustomer from "./components/SumaryCustomer";
 import { getListCategory } from "../admin/product-mgt/api";
 import { get } from "lodash";
+import { getProductSunAndSystem } from "./api";
 
 export default function BuyTicketController() {
   const { t, lng } = useTranslation();
@@ -90,7 +91,7 @@ export default function BuyTicketController() {
       ...items,
       pinalPrice: getPriceAgentAndMultiple(items, ROLES.CUSTOMER, mapAgentPrice, agentPriceDefault),
     }));
-    return [listTicket.sort((a, b) => (a.order ?? 1) - (b.order ?? 1)), listPersonType];
+    return [listTicket, listPersonType];
   }, [listProduct, mapAgentPrice, agentPriceDefault]);
 
   const listProductFilter = useMemo(() => {
@@ -112,7 +113,7 @@ export default function BuyTicketController() {
 
     let data: any = [];
     if (currentSite && currentSite.company_code === "SUNWORLD") {
-      data = await getProductBySiteSun(
+      data = await getProductSunAndSystem(
         code,
         dayjs(formData.date_use, BASIC_DATE_FORMAT).format(SERVER_DATE_FORMAT)
       );

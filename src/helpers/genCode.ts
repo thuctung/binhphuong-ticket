@@ -52,18 +52,23 @@ const LIST_PRODUCT_CUSTOM = {
   ["39ABF705-3D06-A74B-0431-019D23D3922A"]: 1,
 };
 
-export const groupTickets = (tickets: any[]) => {
+export const groupTickets = (tickets: any[], mapProdSystem?: Map<string, any>) => {
   const nearlyTicket: any = [];
 
   const grouped = Object.entries(
     tickets.reduce(
       (acc, item) => {
-        const newItem = { ...item, site_code: item?.site?.code || item.site_code };
-        if (LIST_PRODUCT_CUSTOM[item.code as keyof typeof LIST_PRODUCT_CUSTOM]) {
-          nearlyTicket.push(newItem);
-        } else {
-          (acc[item.personType] ??= []).push(newItem);
-        }
+        const orderDesItem = mapProdSystem
+          ? mapProdSystem.get(item.code)
+          : { order: item.order, description: item.description };
+
+        const newItem = {
+          ...item,
+          site_code: item?.site?.code || item.site_code,
+          order: orderDesItem.order,
+          description: orderDesItem.description,
+        };
+        (acc[item.personType] ??= []).push(newItem);
         return acc;
       },
       {} as Record<string, typeof tickets>
@@ -94,5 +99,6 @@ export const groupTickets = (tickets: any[]) => {
   if (nearlyTicket.length) {
     return [{ personType: BEST_SELLER, ticket: nearlyTicket }, ...grouped];
   }
+  console.log("grouped", grouped);
   return grouped;
 };
