@@ -1,13 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import Footer from "@/components/site/Footer";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
-import Header from "@/components/site/Header";
 
-export default function UpdatePassword({ lng }: { lng: string }) {
+export default function UpdatePassword() {
   const [confirmPass, setConfirmPass] = useState("");
   const [password, setPassword] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
@@ -59,7 +56,6 @@ export default function UpdatePassword({ lng }: { lng: string }) {
 
   return (
     <main className="min-h-screen flex flex-col bg-white text-foreground">
-      <Header />
       <main className="flex flex-1 items-start justify-center px-4 pt-32">
         <div className="w-full max-w-md">
           <div className="rounded-2xl border border-gray-200 p-8 shadow-sm">
@@ -111,7 +107,6 @@ export default function UpdatePassword({ lng }: { lng: string }) {
           </div>
         </div>
       </main>
-      <Footer lng={lng} />
     </main>
   );
 }

@@ -1,5 +1,6 @@
 import { BEST_SELLER, TYPE_TRANSFER } from "@/commons/constant";
 import { ResultListProductType } from "@/types/ticket";
+import { isEmpty } from "lodash";
 import { customAlphabet } from "nanoid";
 
 const key: string = process.env.NEXT_PUBLIC_GEN_CODE_TOPUP || "";
@@ -58,10 +59,10 @@ export const groupTickets = (tickets: any[], mapProdSystem?: Map<string, any>) =
   const grouped = Object.entries(
     tickets.reduce(
       (acc, item) => {
-        const orderDesItem = mapProdSystem
-          ? mapProdSystem.get(item.code)
-          : { order: item.order, description: item.description };
-
+        const orderDesItem = mapProdSystem?.get(item.code) ?? {
+          order: item.order,
+          description: item.description,
+        };
         const newItem = {
           ...item,
           site_code: item?.site?.code || item.site_code,
