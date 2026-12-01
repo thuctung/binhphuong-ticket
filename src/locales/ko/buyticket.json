@@ -24,5 +24,10 @@
   "quantity": "수량",
   "view_details": "자세히 보기",
   "show_less": "간략히 보기",
-  "regular_ticket": "일반 티켓"
+  "regular_ticket": "일반 티켓",
+  "freeUnder1m": "키 1m 미만 어린이는 무료입니다",
+  "childTicket": "키 1m 이상 1.4m 미만 어린이는 어린이 요금이 적용됩니다",
+  "adultTicket": "키 1.4m 초과 어린이는 성인 요금이 적용됩니다",
+  "childTicketPolicy": "키 1m 이상 1.4m 이하의 어린이는 어린이 요금이 적용됩니다. 키 1m 미만의 어린이는 성인과 동반 시 무료입니다.",
+  "seniorTicketPolicy": "키 1m 이상 1.4m 이하의 어린이는 어린이 요금이 적용됩니다. 만 70세 이상 어르신은 무료이며, 키 1m 미만의 어린이도 무료입니다."
 }

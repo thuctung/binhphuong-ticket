@@ -6,7 +6,12 @@ import { OrderType } from "@/types";
 import { updatePaymentStatus } from "@/app-controler/process-payment-momo/apis";
 
 import { claimOrder, getOrderItem } from "./apis";
-import { getTicketForCustomer, PRODUCT_SELECTED_LOCALE } from "../cart/helper";
+import {
+  CURRENT_ORDER_DATA,
+  getTicketForCustomer,
+  PRODUCT_SELECTED_LOCALE,
+  sendMailTicketInSystem,
+} from "../cart/helper";
 import { useTranslation } from "@/lib/i18n/client";
 import { STATUS_COMMON_TYPE } from "@/commons/constant";
 
@@ -27,7 +32,6 @@ export default function ProcessPaymentMomo({ orderCode, amount }: Props) {
     started.current = orderCode;
 
     let cancelled = false;
-
     const fail = async (reason: string) => {
       if (cancelled) return;
       await updatePaymentStatus({ orderCode, message: reason, status: STATUS_COMMON_TYPE.ERROR });
@@ -51,7 +55,6 @@ export default function ProcessPaymentMomo({ orderCode, amount }: Props) {
         }
 
         // 2. Kiểm tra số tiền
-        debugger;
         if (Number(order.total_amount) !== Number(amount)) {
           return fail("amount_mismatch");
         }
@@ -113,41 +116,50 @@ export default function ProcessPaymentMomo({ orderCode, amount }: Props) {
         setText(t("momoPayment.creatingTicket"));
 
         const productSelected = localStorage.getItem(PRODUCT_SELECTED_LOCALE);
-
-        if (!productSelected) {
+        const currentOrderData = localStorage.getItem(CURRENT_ORDER_DATA);
+        if (!currentOrderData) {
           return fail("product_not_found");
         }
+        const orderData = JSON.parse(currentOrderData);
+        const { in_system } = orderData;
 
-        const products = JSON.parse(productSelected);
+        if (in_system) {
+          // . GET TICKET INSYSTEM
+          const resultInSystem = await sendMailTicketInSystem(orderData, () => {
+            localStorage.removeItem(CURRENT_ORDER_DATA);
+            router.push(`/order-success/${orderData.thirdPartyNum}`);
+          });
+          if (!resultInSystem) {
+            fail("error");
+          }
+        } else if (productSelected) {
+          const products = JSON.parse(productSelected);
 
-        if (!Array.isArray(products) || products.length === 0) {
-          return fail("product_invalid");
-        }
+          if (!Array.isArray(products) || products.length === 0) {
+            return fail("product_invalid");
+          }
 
-        const currentOrderData = {
-          orderCode: order.order_code,
-          orderId: order.id,
-          dateUse: order.order_items?.[0]?.date_use,
-        };
+          if (!orderData.dateUse) {
+            return fail("invalid_order_data");
+          }
+          // . GET TICKET SUNWORLD
+          const dataGetTicket = await getTicketForCustomer({
+            currentOrderData: orderData,
+            productSelected: products,
+            email: order.user_email,
+            route: router,
+            showLoading: false,
+            callback: () => {
+              localStorage.removeItem(PRODUCT_SELECTED_LOCALE);
+              return success(order);
+            },
+          });
 
-        if (!currentOrderData.dateUse) {
-          return fail("invalid_order_data");
-        }
-
-        // 8. Gọi API tạo vé
-        const dataGetTicket = await getTicketForCustomer({
-          currentOrderData,
-          productSelected: products,
-          email: order.user_email,
-          route: router,
-          showLoading: false,
-          callback: () => {
-            localStorage.removeItem(PRODUCT_SELECTED_LOCALE);
-            return success(order);
-          },
-        });
-        if (!dataGetTicket) {
-          return fail("ticket_processing");
+          if (!dataGetTicket) {
+            return fail("error");
+          }
+        } else {
+          fail("error");
         }
       } catch (error) {
         fail("error");

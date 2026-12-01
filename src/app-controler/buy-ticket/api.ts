@@ -38,7 +38,6 @@ export const getProductSunAndSystem = async (siteCodes: string, date: string) =>
     const mapProdSystem = toMapByCode(productsInSystem);
     return groupTickets(data.result, mapProdSystem);
   } catch (e) {
-    console.log("🚀 ~ file: api.ts:49 ~ getProductSunAndSystem ~ e:", e);
     setToastMessage("Có lỗi xảy ra! Thử lại sau");
   } finally {
     setGlobalLoading(false);

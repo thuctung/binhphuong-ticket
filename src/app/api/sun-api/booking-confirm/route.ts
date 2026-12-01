@@ -18,7 +18,6 @@ export async function POST(req: Request) {
     });
     const { result, messages, success } = dataSunworld;
 
-    debugger;
     if (success) {
       const { data: dataSaveOrder, error } = await supabaseAdmin.rpc(
         DB_TABLE_NAME.FUNC_COMPLETE_ORDER_CUSTOMER,

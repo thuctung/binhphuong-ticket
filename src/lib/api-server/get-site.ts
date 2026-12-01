@@ -14,7 +14,6 @@ export const getSitesHomePage = async () => {
     .order("order", { ascending: true });
 
   if (error) {
-    console.error("[getSitesHomePage] failed:", error.message);
     throw new Error(error.message); // để build fail thay vì cache trang rỗng
   }
 

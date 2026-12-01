@@ -24,5 +24,7 @@
   "quantity": "Số lượng",
   "view_details": "Xem chi tiết",
   "show_less": "Ẩn bớt",
-  "regular_ticket": "Vé thường"
+  "regular_ticket": "Vé thường",
+  "childTicketPolicy": "Trẻ em từ 1m đến 1m4 tính vé trẻ em. Trẻ em dưới 1m được miễn phí khi đi kèm người lớn.",
+  "seniorTicketPolicy": "Trẻ em từ 1m đến 1m4 tính vé trẻ em. Người cao tuổi từ đủ 70 tuổi trở lên được miễn phí. Trẻ em dưới 1m được miễn phí."
 }

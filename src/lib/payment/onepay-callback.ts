@@ -97,8 +97,6 @@ export async function processOnePayResult(params: Record<string, string>): Promi
     );
 
     if (rpcError) {
-      console.error("[OnePay Finalize Error]", rpcError);
-
       return {
         success: false,
         error: "Unable to finalize payment",
@@ -136,8 +134,6 @@ export async function processOnePayResult(params: Record<string, string>): Promi
     .eq("status", STATUS_COMMON_TYPE.PENDING);
 
   if (updateError) {
-    console.error("[OnePay Failed Attempt]", updateError);
-
     return {
       success: false,
       error: "Unable to update transaction",

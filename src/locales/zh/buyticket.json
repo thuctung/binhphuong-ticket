@@ -24,5 +24,10 @@
   "quantity": "数量",
   "view_details": "查看详情",
   "show_less": "收起",
-  "regular_ticket": "普通门票"
+  "regular_ticket": "普通门票",
+  "freeUnder1m": "身高低于1米的儿童免费",
+  "childTicket": "身高1米至不足1.4米的儿童按儿童票收费",
+  "adultTicket": "身高超过1.4米的儿童按成人票收费",
+  "childTicketPolicy": "身高1米至1.4米的儿童按儿童票收费。身高不足1米的儿童在成人陪同下可免费入场。",
+  "seniorTicketPolicy": "身高1米至1.4米的儿童按儿童票收费。70岁及以上老人免费，身高不足1米的儿童也可免费入场。"
 }

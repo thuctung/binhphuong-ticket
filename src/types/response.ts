@@ -95,6 +95,7 @@ export type AdminReportResponseType = {
   third_party_number: number;
   status: string;
   site_code: string;
+  order_code: string;
 };
 
 export type OrderItemType = {

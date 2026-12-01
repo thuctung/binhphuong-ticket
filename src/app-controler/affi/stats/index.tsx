@@ -6,12 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
 import { countTicketSale } from "./api";
-import {
-  AdminReportResponseType,
-  ProfileType,
-  SearchTableType,
-  SearchTicketSale,
-} from "@/types";
+import { AdminReportResponseType, ProfileType, SearchTableType, SearchTicketSale } from "@/types";
 import { useProfileStore } from "@/stores/useProfileStore";
 import { BASIC_DATE_FORMAT, dayjsEx, FULL_DATE_FORMAT } from "@/helpers/dateTime";
 import { SearchTicketForm } from "./components/searchTicketForm";
@@ -28,7 +23,6 @@ import { getTicketSaleAdmin } from "@/app-controler/admin/history/api";
 import { df_From, df_To } from "@/app-controler/admin/history/constant";
 import { CountTicketType } from "./type";
 
-
 const intForm: SearchTicketSale = {
   location: "",
   from: df_From,
@@ -37,7 +31,7 @@ const intForm: SearchTicketSale = {
   siteCode: "",
 };
 
-const initCount:CountTicketType = { ticketSale: 0, ticketReund: 0,total:0, refundCharge:0 }
+const initCount: CountTicketType = { ticketSale: 0, ticketReund: 0, total: 0, refundCharge: 0 };
 export default function AffiliateStatsControler() {
   const profile: ProfileType = useProfileStore((state: any) => state.profile);
   const [totalPages, setTotalPage] = useState(0);
@@ -67,34 +61,32 @@ export default function AffiliateStatsControler() {
     });
   };
 
- 
-   const fetchTicketSale = async () => {
-    if(!profile.email) return
-     const data = await getTicketSaleAdmin({
+  const fetchTicketSale = async () => {
+    if (!profile.email) return;
+    const data = await getTicketSaleAdmin({
       ...params,
-      searchValue:{
+      searchValue: {
         ...params.searchValue,
-        email: profile.email
-      }
-     });
-     if (data) {
-       const { totalPages, listOrder } = data;
-       setTotalPage(totalPages);
-       setOrderList(listOrder);
-     }
-   };
+        email: profile.email,
+      },
+    });
+    if (data) {
+      const { totalPages, listOrder } = data;
+      setTotalPage(totalPages);
+      setOrderList(listOrder);
+    }
+  };
 
   const handleCountTicketSale = async () => {
-    if(!profile.email) return
-    const  data  = await countTicketSale(
+    if (!profile.email) return;
+    const data = await countTicketSale(
       params.searchValue.from,
       params.searchValue.to,
       profile.email,
       params.searchValue.siteCode
     );
-    const res = data || initCount
+    const res = data || initCount;
     setCountTicket(res);
-    
   };
 
   const fetchSiteList = async () => {
@@ -114,13 +106,12 @@ export default function AffiliateStatsControler() {
     fetchSiteList();
   }, []);
 
-
-  
   const columnAffStats: TableColumn<AdminReportResponseType>[] = [
     {
       key: "order_code",
       title: "Order code",
       align: "left",
+      render: (row) => row.order_code || row.third_party_number,
     },
     {
       key: "site_code",
@@ -133,13 +124,12 @@ export default function AffiliateStatsControler() {
       title: "Tên vé",
       align: "left",
     },
-     {
+    {
       key: "price",
       title: "Giá vé",
       render: (row) => formatVND(row.price),
-
     },
-     {
+    {
       key: "quantity",
       title: "Số lượng",
     },
@@ -151,14 +141,14 @@ export default function AffiliateStatsControler() {
     {
       key: "third_party_number",
       title: "Third party number",
-    },   
+    },
     {
       key: "date_use",
       title: "Ngày sử dụng",
       render: (row) => dayjsEx(row.date_use).format(BASIC_DATE_FORMAT),
       align: "center",
     },
-    
+
     {
       key: "status",
       title: "Trạng thái",

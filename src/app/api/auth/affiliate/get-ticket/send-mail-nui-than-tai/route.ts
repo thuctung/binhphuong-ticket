@@ -30,71 +30,108 @@ export async function POST(req: Request) {
       to: toMail,
       subject: `Đặt vé Núi Thần Tài ${orderCode}, Ngày ${dateUse}`,
       html: `
-      <div style="font-family: Arial, Helvetica, sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
-         <h2 style="color: #d32f2f;">Xác nhận đặt vé thành công</h2>
-          <p> Cảm ơn bạn đã đặt vé. Đơn hàng của bạn đã được ghi nhận với thông tin như sau: </p>
-          <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
-             <tbody>
-                <tr>
-                   <td style="padding: 8px; font-weight: bold; width: 180px;">Mã đơn hàng</td>
-                    <td style="padding: 8px;">${orderCode}</td>
-                </tr>
-                <tr>
-                   <td style="padding: 8px; font-weight: bold; width: 180px;">Ngày sử dụng</td>
-                    <td style="padding: 8px;">${dateUse}</td>
-                </tr>
-                ${
-                  paymentCode
-                    ? ` <tr>
-                          <td style="padding: 8px; font-weight: bold;">Mã thanh toán:</td>
-                          <td style="padding: 8px;">${paymentCode}</td>
-                        </tr>`
-                    : ""
-                }
-                ${
-                  fullName
-                    ? ` <tr>
-                            <td style="padding: 8px; font-weight: bold;">Tên khách hàng</td>
-                            <td style="padding: 8px;">${fullName}</td>
-                        </tr>`
-                    : ""
-                }
-                <tr>
-                  <td style="padding: 8px; font-weight: bold;">Email</td>
-                  <td style="padding: 8px;">${email}</td>
-                </tr>
-                <tr>
-                  <td style="padding: 8px; font-weight: bold;">Số điện thoại</td>
-                   <td style="padding: 8px;">${phone}</td>\
-                </tr>
-              </tbody>
-            </table>
-            <h3>Danh sách sản phẩm</h3>
-            <table style=" width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #ddd; " >
-              <thead>
-                <tr style="background-color: #f5f5f5;">
-                    <th style="padding: 10px; border: 1px solid #ddd; text-align: left;"> Sản phẩm </th>
-                    <th style="padding: 10px; border: 1px solid #ddd; text-align: center;"> Số lượng </th>
-                </tr>
-              </thead>
-                <tbody>
-                 ${listTicket
-                   .map(
-                     (item) => `
-                  <tr>
-                    <td style="padding: 10px; border: 1px solid #ddd;"> ${item.name} </td>
-                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center;"> ${item.quantity} </td>
-                  </tr> `
-                   )
-                   .join("")}
-              </tbody>
-            </table>
-            <p style="margin-top: 24px;">
-                  Vé điện tử được đính kèm trong email này. Vui lòng xuất trình mã khi sử dụng dịch vụ. </p> <p> Nếu cần hỗ trợ, vui lòng liên hệ bộ phận chăm sóc khách hàng: ${PHONE_ADMIN}.
-            </p>
-            <p> Trân trọng,<br /> Moon Prince </p>
-       </div>
-    `,
+        <div style="background-color: #FFFAEB; padding: 24px 12px; font-family: Arial, Helvetica, sans-serif; color: #26221C;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border: 1px solid #E6D6A0; border-radius: 10px; border-collapse: separate; overflow: hidden;">
+
+            <tr>
+              <td bgcolor="#F5B800" style="background-color: #F5B800; padding: 22px 28px;">
+                <div style="font-size: 12px; letter-spacing: 2px; color: #26221C;">E-VOUCHER</div>
+                <div style="font-size: 24px; font-weight: bold; color: #26221C; margin-top: 4px;">Moon Prince</div>
+              </td>
+            </tr>
+            <tr>
+              <td bgcolor="#26221C" style="background-color: #26221C; height: 4px; line-height: 4px; font-size: 0;">&nbsp;</td>
+            </tr>
+
+            <tr>
+              <td style="padding: 28px;">
+                <h2 style="margin: 0 0 6px 0; font-size: 20px; color: #26221C;">Xác nhận đặt vé thành công</h2>
+                <div style="width: 40px; height: 3px; background-color: #F5B800; margin-bottom: 16px;"></div>
+                <p style="margin: 0 0 20px 0; font-size: 14px; line-height: 1.6; color: #46403A;">
+                  Cảm ơn bạn đã đặt vé. Đơn hàng của bạn đã được ghi nhận với thông tin như sau:
+                </p>
+
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; background-color: #FFF8E1; border-left: 4px solid #F5B800;">
+                  <tbody>
+                    <tr>
+                      <td style="padding: 10px 14px; font-size: 13px; color: #786F61; width: 150px;">Mã đơn hàng</td>
+                      <td style="padding: 10px 14px; font-size: 14px; font-weight: bold; color: #26221C;">${orderCode}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 10px 14px; font-size: 13px; color: #786F61; border-top: 1px dashed #E6D6A0;">Ngày sử dụng</td>
+                      <td style="padding: 10px 14px; font-size: 14px; font-weight: bold; color: #26221C; border-top: 1px dashed #E6D6A0;">${dateUse}</td>
+                    </tr>
+                    ${
+                      paymentCode
+                        ? `<tr>
+                            <td style="padding: 10px 14px; font-size: 13px; color: #786F61; border-top: 1px dashed #E6D6A0;">Mã thanh toán</td>
+                            <td style="padding: 10px 14px; font-size: 14px; font-weight: bold; color: #26221C; border-top: 1px dashed #E6D6A0;">${paymentCode}</td>
+                          </tr>`
+                        : ""
+                    }
+                    ${
+                      fullName
+                        ? `<tr>
+                            <td style="padding: 10px 14px; font-size: 13px; color: #786F61; border-top: 1px dashed #E6D6A0;">Tên khách hàng</td>
+                            <td style="padding: 10px 14px; font-size: 14px; font-weight: bold; color: #26221C; border-top: 1px dashed #E6D6A0;">${fullName}</td>
+                          </tr>`
+                        : ""
+                    }
+                    <tr>
+                      <td style="padding: 10px 14px; font-size: 13px; color: #786F61; border-top: 1px dashed #E6D6A0;">Email</td>
+                      <td style="padding: 10px 14px; font-size: 14px; font-weight: bold; color: #26221C; border-top: 1px dashed #E6D6A0;">${email}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 10px 14px; font-size: 13px; color: #786F61; border-top: 1px dashed #E6D6A0;">Số điện thoại</td>
+                      <td style="padding: 10px 14px; font-size: 14px; font-weight: bold; color: #26221C; border-top: 1px dashed #E6D6A0;">${phone}</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h3 style="margin: 28px 0 10px 0; font-size: 16px; color: #26221C; border-left: 4px solid #F5B800; padding-left: 8px;">Danh sách sản phẩm</h3>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                  <thead>
+                    <tr>
+                      <th bgcolor="#26221C" style="background-color: #26221C; color: #F5B800; padding: 10px 14px; text-align: left; font-size: 12px; letter-spacing: 1px;">SẢN PHẨM</th>
+                      <th bgcolor="#26221C" style="background-color: #26221C; color: #F5B800; padding: 10px 14px; text-align: center; font-size: 12px; letter-spacing: 1px; width: 90px;">SỐ LƯỢNG</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${listTicket
+                      .map(
+                        (item) => `
+                    <tr>
+                      <td style="padding: 12px 14px; border-bottom: 1px dashed #E6D6A0; font-size: 14px; font-weight: bold; color: #26221C;">${item.name}</td>
+                      <td style="padding: 12px 14px; border-bottom: 1px dashed #E6D6A0; font-size: 14px; font-weight: bold; text-align: center; color: #26221C;">x${item.quantity}</td>
+                    </tr>`
+                      )
+                      .join("")}
+                  </tbody>
+                </table>
+
+                <p style="margin: 28px 0 0 0; font-size: 14px; line-height: 1.6; color: #46403A;">
+                  Vé điện tử được đính kèm trong email này. Vui lòng xuất trình mã khi sử dụng dịch vụ.
+                </p>
+                <p style="margin: 12px 0 0 0; font-size: 14px; line-height: 1.6; color: #46403A;">
+                  Nếu cần hỗ trợ, vui lòng liên hệ bộ phận chăm sóc khách hàng:
+                  <strong style="color: #26221C;">${PHONE_ADMIN}</strong>.
+                </p>
+                <p style="margin: 20px 0 0 0; font-size: 14px; line-height: 1.6; color: #46403A;">
+                  Trân trọng,<br />
+                  <strong style="color: #26221C;">Moon Prince</strong>
+                </p>
+              </td>
+            </tr>
+
+            <!-- FOOTER -->
+            <tr>
+              <td bgcolor="#F5B800" style="background-color: #F5B800; padding: 14px 28px; text-align: center; font-size: 13px; color: #26221C;">
+                <strong>Moon Prince</strong> · Hotline: ${PHONE_ADMIN}
+              </td>
+            </tr>
+          </table>
+        </div>
+      `,
       attachments: [
         {
           filename: `NUI_THAN_TAI_${orderCode}_${dateUse}.pdf`,

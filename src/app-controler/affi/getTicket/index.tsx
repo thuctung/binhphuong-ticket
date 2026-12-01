@@ -24,7 +24,7 @@ import { BASIC_DATE_FORMAT, SERVER_DATE_FORMAT } from "@/helpers/dateTime";
 import dayjs from "dayjs";
 import { downloadTicketPDF, generateThirdPartyCode } from "@/helpers/ticket";
 import { toast } from "react-toastify";
-import { STATUS_COMMON_TYPE, ROLES } from "@/commons/constant";
+import { STATUS_COMMON_TYPE, ROLES, SITE_CODES } from "@/commons/constant";
 import { BOOKING_FORM_TYPE } from "@/components/GetTicketForm/constants";
 import GetTicketForm from "@/components/GetTicketForm";
 import {
@@ -166,23 +166,22 @@ export default function GetTicketPageControler() {
       };
 
       const order_id = await createOrderTicket(params);
-      handleByTicketSunWorld(order_id, thirdPartyNumber, values);
-      // if (in_system) {
-      //   if (siteCode === SITE_CODES.NUITHANTAI) {
-      //     handleBuyTicketInSystem(
-      //       order_id,
-      //       products,
-      //       thirdPartyNumber,
-      //       date_use,
-      //       totalMoney,
-      //       callback
-      //     );
-      //   } else {
-      //     setToastMessage("Chưa mở bán ở địa điểm này!");
-      //   }
-      // } else {
-      //   handleByTicketSunWorld(order_id, thirdPartyNumber, values);
-      // }
+      if (in_system) {
+        if (siteCode === SITE_CODES.NUITHANTAI) {
+          handleBuyTicketInSystem(
+            order_id,
+            products,
+            thirdPartyNumber,
+            date_use,
+            totalMoney,
+            callback
+          );
+        } else {
+          setToastMessage("Chưa mở bán ở địa điểm này!");
+        }
+      } else {
+        handleByTicketSunWorld(order_id, thirdPartyNumber, values);
+      }
     }
   };
 

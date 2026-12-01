@@ -10,6 +10,7 @@ import {
 } from "./api";
 import {
   AgentPriceType,
+  ProductBanaType,
   ProductSubmitType,
   ResultListProductType,
   SiteType,
@@ -63,7 +64,7 @@ export default function GetTicketForm({
 
   const [loading, setLoading] = useState(false);
 
-  const [listProduct, setListProductSun] = useState<ResultListProductType[]>([]);
+  const [listProduct, setListProductSun] = useState<ProductBanaType[]>([]);
 
   const [agentPriceDefault, setAgentPriceDefault] = useState(0);
 
@@ -78,8 +79,7 @@ export default function GetTicketForm({
   }, [listSite, siteCode]);
 
   const selectedLines = useMemo(() => {
-    const listProductSeletect = listProduct.flatMap((item) => item.ticket);
-    return listProductSeletect.filter((t) => (quantities[t.code] ?? 0) > 0);
+    return listProduct.filter((t) => (quantities[t.code] ?? 0) > 0);
   }, [listProduct, quantities]);
 
   const totalTickets = selectedLines.reduce((sum, t) => sum + (quantities[t.code] ?? 0), 0);

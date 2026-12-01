@@ -24,5 +24,7 @@
   "quantity": "Quantity",
   "view_details": "View details",
   "show_less": "Show less",
-  "regular_ticket": "Regular Ticket"
+  "regular_ticket": "Regular Ticket",
+  "childTicketPolicy": "Children from 1m to 1.4m tall are charged the child ticket price. Children under 1m enter free when accompanied by an adult.",
+  "seniorTicketPolicy": "Children from 1m to 1.4m tall are charged the child ticket price. Seniors aged 70 and above enter free. Children under 1m enter free."
 }

@@ -270,6 +270,21 @@ export default function ProductForm({ listSite, listCategory, product, siteCode,
                 disabled={!isInSystemProduct}
               />
             </div>
+            {/* Tên vé */}
+            <div>
+              <label htmlFor="restaurantName" className={labelCls}>
+                Tên nhà Hàng
+              </label>
+              <input
+                id="restaurantName"
+                disabled={!isInSystemProduct}
+                autoFocus
+                type="text"
+                value={formData.restaurantName ?? ""}
+                onChange={(e) => onChangeValue("restaurantName", e.target.value)}
+                className={inputCls}
+              />
+            </div>
 
             {/* Status */}
             <div className="flex items-end">

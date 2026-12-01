@@ -82,11 +82,9 @@ export const getBgImg = (personType: string, siteCode: string) => {
 export const geNoteSiteCode = (siteCode: string) => {
   switch (siteCode) {
     case SITE_CODES.BANAHILL:
-      return "Trẻ từ 1m đến 1m4 tính vé Trẻ em, Người cao tuổi đủ 70 tuổi trở lên, miễn phí trẻ dưới 1m.";
+      return "buyticket.seniorTicketPolicy";
     case SITE_CODES.NUITHANTAI:
-      return "Trẻ từ 1m đến 1m4 tính vé Trẻ em, miễn phí trẻ dưới 1m(đi kèm người lớn)";
-    case SITE_CODES.DUTHUYEN:
-      return "Miễn phí vé với trẻ em dưới 1 tuổi (Thêm vào đơn để được xếp chỗ ngồi)";
+      return "buyticket.childTicketPolicy";
     default:
       return "";
   }

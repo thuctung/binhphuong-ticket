@@ -390,14 +390,14 @@ export const year2Digit = new Date().getFullYear().toString().slice(-2);
 
 export const generateThirdPartyCode = (in_system: boolean): string => {
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-  const length = in_system ? 7 : 14;
+  const length = in_system ? 10 : 14;
   const randomValues = crypto.getRandomValues(new Uint32Array(length));
   const code = Array.from(randomValues, (value) => {
     return chars[value % chars.length];
   }).join("");
 
   if (in_system) {
-    return `${year2Digit}moonprice${code}`;
+    return `${year2Digit}MOON${code}`;
   }
   return code;
 };

@@ -213,7 +213,6 @@ function TicketCard({ order, t }: { order: OrderHistory; t: Function }) {
             value={dayjs(order.date_use).format(BASIC_DATE_FORMAT)}
           />
           <Info label={t("cart.quantity")} value={order.quantity} />
-          {order.status_payment && <Info label="Người sử dụng" value={order.status_payment} />}
         </dl>
       </div>
 

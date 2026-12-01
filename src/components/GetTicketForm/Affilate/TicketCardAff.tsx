@@ -6,6 +6,8 @@ import { getPriceAgentAndMultiple, PRODUCT_TYPE } from "../constants";
 import { CATEGORY_STYLES } from "../Customer/type";
 
 import { Minus, Plus } from "lucide-react";
+import ImageWithFallback from "@/components/ui/ImageFallback";
+import { getImageProduct } from "@/app-controler/buy-ticket/contants";
 
 interface Props {
   ticket: ProductBanaType;
@@ -36,78 +38,90 @@ const TicketCard = React.memo(
       setQty(ticket.code, num);
     };
     return (
-      <div
-        className={` relative overflow-hidden mb-2 rounded-2xl border hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 sm:flex-row  border-gray-100 bg-[linear-gradient(135deg,#ffffff_0%,#f8fafc_60%,#eff6ff_100%)] shadow-sm  `}
-      >
-        <div className="absolute inset-0 bg-cover bg-center" />
+      <article className="group mb-3 flex flex-col overflow-hidden rounded-2xl bg-white p-2.5 shadow-md shadow-ink/10 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/20 md:flex-row md:items-stretch md:gap-4 md:p-3">
+        {/* Ảnh + badge */}
+        <div className="relative aspect-[16/7] w-full shrink-0 overflow-hidden rounded-xl md:aspect-auto md:h-auto md:min-h-[120px] md:w-48 lg:w-56">
+          <ImageWithFallback
+            width={330}
+            height={240}
+            alt={ticket.name}
+            className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            loading="lazy"
+            src={`/buy-ticket-image${getImageProduct(ticket)}`}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/5 to-transparent" />
 
-        <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/60 to-white/30" />
+          <span
+            className={`absolute left-2 top-2 rounded-full px-2.5 py-1 font-display text-xs font-bold shadow ${style.badgeBg} ${style.badgeText}`}
+          >
+            {PRODUCT_TYPE[ticket.personType as keyof typeof PRODUCT_TYPE] || ticket.personType}
+          </span>
+        </div>
 
-        <div className={`relative p-5  bg-[#ffffff9c]`}>
-          <div className=" flex flex-col items-start justify-between gap-3 md:flex-row md:items-center">
-            <div className="min-w-0">
-              <h3 className="text-lg font-bold leading-tight text-gray-900">{ticket.name}</h3>
+        {/* Nội dung */}
+        <div className="flex flex-1 flex-col justify-between px-1 pb-1 pt-2.5 md:px-0 md:py-0.5">
+          <h3 className="font-display text-base font-bold uppercase leading-snug md:text-lg">
+            {ticket.name}
+          </h3>
 
-              <span
-                className={`mt-1.5 inline-block rounded-md px-2.5 py-1 text-xs font-semibold ${style.badgeBg} ${style.badgeText}`}
-              >
-                {PRODUCT_TYPE[ticket.personType as keyof typeof PRODUCT_TYPE] || ticket.personType}
-              </span>
-            </div>
+          <div className="mt-2 md:mt-1">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-xs text-ink/45 line-through">
+                  Giá công bố:{" "}
+                  {formatVND(
+                    ticket.multiple ? ticket.publicPrice / ticket.multiple : ticket.publicPrice
+                  )}
+                </p>
 
-            <div className="shrink-0 text-right flex flex-col-reverse items-start md:flex-col md:items-end">
-              <div className="text-lg font-bold text-[#2d8020] sm:text-xl">
-                {formatVND(
-                  getPriceAgentAndMultiple(ticket, formType, mapAgentPrice, agentPriceDefault)
-                )}
+                <p className="font-display text-lg font-bold leading-tight text-[#e5252a]">
+                  {formatVND(
+                    getPriceAgentAndMultiple(ticket, formType, mapAgentPrice, agentPriceDefault)
+                  )}
+                </p>
               </div>
-              <div className="mt-0.5 text-xs font-medium text-[#862a42] line-through">
-                Giá công bố:{" "}
-                {formatVND(
-                  ticket.multiple ? ticket.publicPrice / ticket.multiple : ticket.publicPrice
-                )}
+
+              <div className="flex items-center overflow-hidden rounded-lg border border-ink/15">
+                <button
+                  type="button"
+                  aria-label="Giảm số lượng"
+                  onClick={() => handleChangeQuantity(ticket, -ticket.multiple)}
+                  disabled={!quantities}
+                  className="flex h-8 w-8 items-center justify-center text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 disabled:opacity-30"
+                >
+                  <Minus size={14} />
+                </button>
+
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  value={quantities ?? 0}
+                  disabled={ticket.multiple > 1}
+                  onChange={(e) => handleChangeQuantity(ticket, Number(e.target.value) || 0, true)}
+                  aria-label={`Số lượng ${ticket.name}`}
+                  className="h-8 w-10 text-center text-sm font-semibold text-[#1C2620] outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                />
+
+                <button
+                  type="button"
+                  aria-label="Tăng số lượng"
+                  onClick={() => handleChangeQuantity(ticket, ticket.multiple)}
+                  className="flex h-8 w-8 items-center justify-center text-gray-500 transition hover:bg-gray-100 hover:text-gray-900"
+                >
+                  <Plus size={14} />
+                </button>
               </div>
-              {ticket.multiple > 1 ? (
-                <p className="text-sm text-[red] leading-snug">{`Số vé phải là bội của: ${ticket.multiple}`}</p>
-              ) : null}
             </div>
-          </div>
 
-          {/* Bottom */}
-          <div className="mt-5 flex items-center justify-end gap-4">
-            {/* Quantity */}
-            <div className="flex shrink-0 items-center gap-2 rounded-full border border-white/80 bg-white/80 px-1.5 py-1.5 shadow-sm backdrop-blur-md">
-              <button
-                aria-label="Giảm số lượng"
-                onClick={() => handleChangeQuantity(ticket, -ticket.multiple)}
-                disabled={!quantities}
-                className="flex h-5 w-6 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 disabled:opacity-30"
-              >
-                <Minus size={14} />
-              </button>
-
-              <input
-                type="number"
-                min={0}
-                inputMode="numeric"
-                value={quantities ?? 0}
-                disabled={ticket.multiple > 1}
-                onChange={(e) => handleChangeQuantity(ticket, Number(e.target.value) || 0, true)}
-                aria-label={`Số lượng ${ticket.name}`}
-                className="h-5 w-8  text-center text-sm font-semibold text-[#1C2620] outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-              />
-
-              <button
-                aria-label="Tăng số lượng"
-                onClick={() => handleChangeQuantity(ticket, ticket.multiple)}
-                className="flex h-5 w-6 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-900"
-              >
-                <Plus size={14} />
-              </button>
-            </div>
+            {ticket.multiple > 1 ? (
+              <p className="mt-0.5 text-right text-[11px] text-[#ff006c]">
+                {`Số vé phải là bội của: ${ticket.multiple}`}
+              </p>
+            ) : null}
           </div>
         </div>
-      </div>
+      </article>
     );
   }
 );

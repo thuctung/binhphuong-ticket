@@ -14,7 +14,7 @@ export type BookingFormProps = {
   loading: boolean;
   listSite: SiteType[];
   formData: any;
-  listProduct: ResultListProductType[];
+  listProduct: ProductBanaType[];
   quantities: Record<string, number>;
   totalTickets: number;
   total: number;
