@@ -58,10 +58,10 @@ export default function CustomerForm({
     let listTicket: ProductBanaType[] = [];
     const listPersonType: string[] = [];
     listProduct.forEach((item) => {
-      listTicket = listTicket.concat([...item.ticket]);
+      listTicket = listTicket;
       listPersonType.push(item.personType);
     });
-    return [listTicket.sort((a, b) => (a.order ?? 1) - (b.order ?? 1)), listPersonType];
+    return [listTicket, listPersonType];
   }, [listProduct]);
 
   const listTicketFilter = useMemo(() => {
