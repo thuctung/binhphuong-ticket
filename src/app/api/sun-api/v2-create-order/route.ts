@@ -13,17 +13,39 @@ import { updateOrderError } from "@/helpers/update-status-order";
 export async function POST(req: Request) {
   const body: CreateOrderSunGroupPayload = await req.json();
   const { date_use, order_id, thirdPartyNumber, products, email, phone, fullname, haveFOC } = body;
-  let orderCode = "";
+
   try {
-    const { data: dataSunworld, error }: any = await sunWorldApi.post(`/v2/order/create`, {
-      thirdPartyNumber,
-      products,
-      email,
-      phone,
-      fullname,
-    });
-    const { result, messages, success } = dataSunworld;
-    orderCode = result?.orderCode || "";
+    let sunRes;
+    try {
+      sunRes = await sunWorldApi.post(`/v2/order/create`, {
+        thirdPartyNumber,
+        products,
+        email,
+        phone,
+        fullname,
+      });
+    } catch (err: any) {
+      const status = err.response?.status;
+      const detail = err.response?.data;
+
+      const tag = !err.response
+        ? "SUNWORLD-NO_RESPONSE"
+        : status >= 500
+          ? `SUNWORLD-5XX-${status}`
+          : `SUNWORLD-4XX-${status}`;
+
+      await updateOrderError(order_id, tag);
+      return NextResponse.json(
+        {
+          data: { focTickets: [], customerTickets: [] },
+          messages: detail?.messages?.[0] || "Lỗi khi tạo vé",
+        },
+        { status: 200 }
+      );
+    }
+
+    const { result, messages, success } = sunRes.data;
+
     if (success) {
       const { data, error } = await supabaseAdmin.rpc(DB_TABLE_NAME.FUNC_COMPLETE_ORDER, {
         p_order_id: order_id,
@@ -51,11 +73,10 @@ export async function POST(req: Request) {
             is_send_foc: haveFOC,
           }),
         ]);
-
         const { focTickets, customerTickets } = getTicketFOCAndCutomer(ticketBuild);
 
         return NextResponse.json(
-          { data: { focTickets, customerTickets, data: dataSunworld }, messages: "" },
+          { data: { focTickets, customerTickets }, messages: "" },
           { status: 200 }
         );
       } else {
@@ -75,14 +96,14 @@ export async function POST(req: Request) {
       const resMess = messages?.[0] || "Lỗi khi tạo vé";
       await updateOrderError(order_id, `SUNWORLD-${resMess}`);
       return NextResponse.json(
-        { data: { focTickets: [], customerTickets: [] }, messages: resMess, dataSunworld },
+        { data: { focTickets: [], customerTickets: [] }, messages: resMess },
         { status: 200 }
       );
     }
   } catch (error) {
     // LỖI CỦA FUNCION
     const errorMessage = error instanceof Error ? error.message : JSON.stringify(error);
-    await updateOrderError(order_id, `INSYSTEM-${errorMessage}`, orderCode);
+    await updateOrderError(order_id, `INSYSTEM-${errorMessage}`);
     return NextResponse.json(error, { status: 500 });
   }
 }
