@@ -2,6 +2,22 @@ import { ROLES } from "@/commons/constant";
 import Link from "next/link";
 
 export function UserPopup({ profile, handleLogout }: any) {
+  console.log("profile", profile);
+
+  const getTextRole = (role: string) => {
+    switch (role) {
+      case ROLES.ADMIN:
+        return "Quản trị viên";
+      case ROLES.AFFILIATE:
+        if (profile?.agent_level === ROLES.REGISTER) {
+          return "Member";
+        } else {
+          return "Affiliate";
+        }
+      default:
+        return "Unknow";
+    }
+  };
   return (
     <div className="absolute right-0  w-64 bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 overflow-hidden animate-in fade-in zoom-in duration-200 z-50">
       <div className="p-6 pb-4 border-b border-slate-50">
@@ -14,11 +30,7 @@ export function UserPopup({ profile, handleLogout }: any) {
               {profile.username}
             </span>
             <span className="text-[10px] font-bold text-blue-600 uppercase tracking-widest mt-1">
-              {profile.role === ROLES.ADMIN
-                ? "Quản trị viên"
-                : profile.role === ROLES.AFFILIATE
-                  ? "Đại lí"
-                  : "Unknow"}
+              {getTextRole(profile.role)}
             </span>
           </div>
         </div>
@@ -45,21 +57,41 @@ export function UserPopup({ profile, handleLogout }: any) {
             </button>
           </Link>
         ) : profile.role === ROLES.AFFILIATE ? (
-          <Link href="/affiliate">
-            <button className="w-full flex items-center gap-3 p-3 rounded-2xl hover:bg-blue-50 text-slate-600 hover:text-blue-600 transition-all group cursor-pointer">
-              <div className="p-1.5 rounded-lg bg-slate-50 group-hover:bg-white transition-colors">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
-                  />
-                </svg>
-              </div>
-              <span className="text-sm font-bold">Affiliate Dashboard</span>
-            </button>
-          </Link>
+          <>
+            {profile?.agent_level === ROLES.REGISTER ? (
+              <Link href="/member">
+                <button className="w-full flex items-center gap-3 p-3 rounded-2xl hover:bg-blue-50 text-slate-600 hover:text-blue-600 transition-all group cursor-pointer">
+                  <div className="p-1.5 rounded-lg bg-slate-50 group-hover:bg-white transition-colors">
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
+                      />
+                    </svg>
+                  </div>
+                  <span className="text-sm font-bold">Lịch sử giao dịch</span>
+                </button>
+              </Link>
+            ) : (
+              <Link href="/affiliate">
+                <button className="w-full flex items-center gap-3 p-3 rounded-2xl hover:bg-blue-50 text-slate-600 hover:text-blue-600 transition-all group cursor-pointer">
+                  <div className="p-1.5 rounded-lg bg-slate-50 group-hover:bg-white transition-colors">
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
+                      />
+                    </svg>
+                  </div>
+                  <span className="text-sm font-bold">Affiliate Dashboard</span>
+                </button>
+              </Link>
+            )}
+          </>
         ) : null}
 
         <button

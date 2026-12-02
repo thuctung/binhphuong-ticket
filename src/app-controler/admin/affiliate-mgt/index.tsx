@@ -181,7 +181,7 @@ export default function AffiliateMgt() {
               Chấp nhận
             </Button>
           ) : null}
-          {row.status === STATUS_COMMON_TYPE.APPROVED ? (
+          {row.status === STATUS_COMMON_TYPE.APPROVED && row.agent_level !== ROLES.REGISTER ? (
             <Button
               size="sm"
               variant="destructive"
@@ -215,11 +215,12 @@ export default function AffiliateMgt() {
       key: "action",
       title: "",
       align: "center",
-      render: (row) => (
-        <Button size="sm" onClick={() => openAddMoney(row)}>
-          Nạp tiền
-        </Button>
-      ),
+      render: (row) =>
+        row.agent_level !== ROLES.REGISTER ? (
+          <Button size="sm" onClick={() => openAddMoney(row)}>
+            Nạp tiền
+          </Button>
+        ) : null,
     },
   ];
 

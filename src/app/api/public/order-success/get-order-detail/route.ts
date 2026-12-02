@@ -4,6 +4,7 @@ import { DB_TABLE_NAME, STATUS_COMMON_TYPE } from "@/commons/constant";
 
 export async function POST(request: Request) {
   const { thirdPartyCode }: any = await request.json();
+  console.log("thirdPartyCode:", thirdPartyCode);
   const { data, error } = await supabaseAdmin
     .from(DB_TABLE_NAME.VIEW_TICKET_SALE_SUMARY)
     .select("*")

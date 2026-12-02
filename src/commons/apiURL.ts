@@ -1,5 +1,7 @@
 export const REGISTER_AFFILIATE = "/api/auth/register";
 
+export const CREATE_MEMBER = "/api/auth/create-member";
+
 export const GET_LIST_AFFILIATE = "/api/auth/admin/affi/getlist";
 
 export const ADD_MONEY_FOR_STAFF = "/api/auth/admin/affi/add-money";

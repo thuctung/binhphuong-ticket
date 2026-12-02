@@ -39,14 +39,23 @@ export async function proxy(req: NextRequest) {
 
   const { data: profile } = await supabase
     .from(DB_TABLE_NAME.PROFILES)
-    .select("role")
+    .select("role, agent_level")
     .eq("user_id", user.id)
     .single();
 
   const role = profile?.role;
+  const agentLevel = profile?.agent_level;
 
   if (role === ROLES.ADMIN && isAffiliatePath) {
     return NextResponse.redirect(new URL(`/${locale}/admin`, req.url));
+  }
+
+  if (
+    role === ROLES.AFFILIATE &&
+    agentLevel === ROLES.REGISTER &&
+    (isAdminPath || isAffiliatePath)
+  ) {
+    return NextResponse.redirect(new URL(`/${locale}`, req.url));
   }
 
   if (role === ROLES.AFFILIATE && isAdminPath) {

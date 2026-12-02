@@ -372,40 +372,50 @@ export default function CartController() {
   };
 
   const handleCancleBooking = async () => {
-    await cancleBooking(currentOrderData.orderCode);
+    if (!currentOrderData.in_system) {
+      await cancleBooking(currentOrderData.orderCode);
+    }
     cancleOrderTimeout(currentOrderData.orderId, ERROR_MESSAGE.USER_CANCLE, false);
     handleDoneQR();
   };
 
   useEffect(() => {
-    if (qrPaymant?.code) {
-      chanenSupbase.current = clientSupbase
-        .channel(`check-payment-${qrPaymant.code}`)
-        .on(
-          "postgres_changes",
-          {
-            event: "UPDATE",
-            schema: "public",
-            table: DB_TABLE_NAME.ORDERS,
-            filter: `payment_code=eq.${qrPaymant.code}`,
-          },
-          (payload) => {
-            if (payload.new.status_payment === STATUS_COMMON_TYPE.SUCCESS) {
-              toast.success(t("cart.payment_success"));
-              clientSupbase.removeChannel(chanenSupbase.current);
-              getTicketSuccess();
-            } else if (payload.new.status_payment === STATUS_COMMON_TYPE.ERROR) {
-              toast.error(t("cart.payment_failed"));
-              handleDoneQR();
-            }
-          }
-        )
-        .subscribe((status, err) => {});
+    if (!qrPaymant?.code) return;
 
-      return () => {
-        clientSupbase.removeChannel(chanenSupbase.current);
-      };
-    }
+    const channel = clientSupbase
+      .channel(`check-payment-${qrPaymant.code}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
+          schema: "public",
+          table: "orders",
+          filter: `payment_code=eq.${qrPaymant.code}`,
+        },
+        (payload) => {
+          const newData = payload.new;
+
+          if (newData.status_payment === STATUS_COMMON_TYPE.SUCCESS) {
+            toast.success(t("cart.payment_success"));
+
+            clientSupbase.removeChannel(channel);
+
+            getTicketSuccess();
+          } else if (newData.status_payment === STATUS_COMMON_TYPE.ERROR) {
+            toast.error(t("cart.payment_failed"));
+            handleDoneQR();
+            clientSupbase.removeChannel(channel);
+          }
+        }
+      )
+      .subscribe((status, err) => {
+        console.log("Realtime status:", status);
+        console.log("Realtime error:", err);
+      });
+
+    return () => {
+      clientSupbase.removeChannel(channel);
+    };
   }, [qrPaymant?.code]);
 
   const buttonLabel = submitting

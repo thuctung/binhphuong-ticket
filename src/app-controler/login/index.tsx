@@ -35,8 +35,12 @@ export default function Login() {
     if (user) {
       if (user.role === ROLES.ADMIN) {
         router.push("/admin");
-      } else if (user.status === STATUS_COMMON_TYPE.APPROVED) {
-        router.push("/affiliate");
+      } else if (user.role === ROLES.AFFILIATE) {
+        if (user.agent_level === ROLES.REGISTER) {
+          router.push("/member");
+        } else if (user.status === STATUS_COMMON_TYPE.APPROVED) {
+          router.push("/affiliate");
+        }
       }
     } else {
       setLoading(false);

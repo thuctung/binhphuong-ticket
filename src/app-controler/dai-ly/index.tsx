@@ -3,9 +3,6 @@
 import { useState } from "react";
 import { z } from "zod";
 
-import { Card, CardContent } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
 import { REGISTER_AFFILIATE } from "@/commons/apiURL";
 import Link from "next/link";
 import { ArrowLeftIcon } from "lucide-react";
