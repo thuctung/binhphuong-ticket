@@ -9,6 +9,9 @@ import { toDate } from "../contants";
 import { FormDataType } from "../type";
 import { useTranslation } from "@/lib/i18n/client";
 import { get } from "lodash";
+import { SITE_CODES } from "@/commons/constant";
+import dayjs from "dayjs";
+import { BASIC_DATE_FORMAT } from "@/helpers/dateTime";
 
 type SearchBarProp = {
   siteList: SiteType[];
@@ -29,6 +32,17 @@ export default function SearchBar({
     () => siteList.map((item) => ({ value: item.code, label: get(item, lng, item.name) })),
     [siteList]
   );
+
+  const maxDate = useMemo(() => {
+    const date = new Date();
+
+    if (formData.site_code === SITE_CODES.NUITHANTAI) {
+      date.setDate(date.getDate() + 3);
+    } else {
+      date.setMonth(date.getMonth() + 3);
+    }
+    return dayjs(date).format(BASIC_DATE_FORMAT);
+  }, [formData.site_code, toDate]);
 
   return (
     <section className="relative z-10 mx-auto -mt-16 ">
@@ -53,6 +67,7 @@ export default function SearchBar({
               value={formData.date_use}
               onChange={(value: any) => onChangeFormData("date_use", value)}
               minDate={toDate}
+              maxDate={maxDate}
               className="shadow-none border border-gray-200 h-12 rounded-xl"
             />
           </div>

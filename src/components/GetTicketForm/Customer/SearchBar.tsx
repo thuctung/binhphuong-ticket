@@ -6,6 +6,9 @@ import { SiteType } from "@/types/ticket";
 import { Info, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { BOOKING_FORM_TYPE, toDate } from "../constants";
+import dayjs from "dayjs";
+import { BASIC_DATE_FORMAT } from "@/helpers/dateTime";
+import { SITE_CODES } from "@/commons/constant";
 
 type SearchBarProp = {
   siteCode: string;
@@ -28,6 +31,17 @@ export default function SearchBar({
     siteCode: siteCode,
     dateUse: dateUse,
   });
+
+  const maxDate = useMemo(() => {
+    const date = new Date();
+
+    if (state.siteCode === SITE_CODES.NUITHANTAI) {
+      date.setDate(date.getDate() + 3);
+    } else {
+      date.setMonth(date.getMonth() + 3);
+    }
+    return dayjs(date).format(BASIC_DATE_FORMAT);
+  }, [state.siteCode, toDate]);
 
   const onChangeForm = (key: string, value: string) => {
     setState((pre) => ({ ...pre, [key]: value }));
@@ -72,6 +86,7 @@ export default function SearchBar({
               value={state.dateUse}
               onChange={(val: any) => onChangeForm("dateUse", val)}
               minDate={toDate}
+              maxDate={maxDate}
               className="shadow-none border border-gray-200 h-12 rounded-xl"
             />
           </div>

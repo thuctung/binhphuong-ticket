@@ -10,6 +10,7 @@ import { changePassword, updateProfile } from "./api";
 import { useCommonStore } from "@/stores/useCommonStore";
 import { inputCls } from "@/components/ui/const-class";
 import { ButtonCommon } from "@/components/ui/customs/buttonCommon";
+import { ROLES } from "@/commons/constant";
 
 export default function AffProfilePageController() {
   const profile: ProfileType = useProfileStore((state: any) => state.profile);
@@ -111,7 +112,7 @@ export default function AffProfilePageController() {
             </div>
             <h2 className="font-semibold text-lg">{formForfile.full_name}</h2>
             <p className="text-sm text-gray-500 text-center">
-              Cấp bậc đại lý: {profile.agent_level}
+              {profile?.role === ROLES.ADMIN ? "Quản trị viên" : `Đại lý: ${profile.agent_level}`}
             </p>
           </div>
         </div>

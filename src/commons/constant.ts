@@ -70,6 +70,11 @@ export const SIDEBAR_ADMIN: MenuMgtType[] = [
     lable: "Thông tin giá vé",
     icon: "M4 5a2 2 0 00-2 2v2a2 2 0 012 2 2 2 0 010 4v2a2 2 0 002 2h12a2 2 0 002-2v-2a2 2 0 010-4 2 2 0 012-2V7a2 2 0 00-2-2H4zm5 3a1 1 0 112 0v8a1 1 0 11-2 0V8z",
   },
+  {
+    link: "/admin/profile",
+    lable: "Thông tin",
+    icon: "M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z",
+  },
 ];
 
 export const SIDEBAR_AFF: MenuMgtType[] = [
