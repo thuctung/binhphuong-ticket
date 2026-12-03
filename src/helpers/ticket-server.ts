@@ -22,7 +22,7 @@ export const downloadTicketPDFServer = async (
   tickets: TicketResultQRType[],
   focTicket: TicketResultQRType[]
 ) => {
-  const PAGE_W = 270;
+  const PAGE_W = 300;
   const PAGE_H = 700;
   const pdf = new jsPDF({
     unit: "px",
@@ -127,6 +127,16 @@ export const downloadTicketPDFServer = async (
       pdf.setTextColor(...TEXT_DARK);
       pdf.text(t.restaurantName, leftTextQR + 33, yTextQR);
     }
+
+    // ===== SHOW TIME =====
+    if (t.showTime) {
+      yTextQR += 14;
+      pdf.setTextColor(...GREEN_LABEL);
+      pdf.text("Thời gian/Time:", leftTextQR, yTextQR);
+      pdf.setTextColor(...TEXT_DARK);
+      pdf.text(t.showTime, leftTextQR + 60, yTextQR);
+    }
+
     // ===== PRICE =====
     yTextQR += 14;
     pdf.setTextColor(...GREEN_LABEL);
@@ -147,13 +157,25 @@ export const downloadTicketPDFServer = async (
       yTextQR
     );
 
+    // ===== RES NO =====
+    if (t.reservationNo) {
+      pdf.setFontSize(9);
+      yTextQR += 14;
+      pdf.setTextColor(...GREEN_LABEL);
+      pdf.text("Mã đặt chỗ/Res No:", leftTextQR, yTextQR);
+      pdf.setTextColor(...TEXT_DARK);
+      pdf.text(t.reservationNo, leftTextQR + 61, yTextQR);
+    }
+
+    pdf.setFontSize(13);
+
     // ===== FLOOR =====
     if (t.floorName) {
       yTextQR += 14;
       pdf.setTextColor(...GREEN_LABEL);
       pdf.text("Tầng/Floor:", leftTextQR, yTextQR);
       pdf.setTextColor(...TEXT_DARK);
-      pdf.text(t.floorName, leftTextQR + 44, yTextQR);
+      pdf.text(t.floorName, leftTextQR + 52, yTextQR);
     }
     // ===== ZONE =====
     if (t.secName) {
@@ -161,19 +183,30 @@ export const downloadTicketPDFServer = async (
       pdf.setTextColor(...GREEN_LABEL);
       pdf.text("Zone: ", leftTextQR, yTextQR);
       pdf.setTextColor(...TEXT_DARK);
-      pdf.text(t.secName, leftTextQR + 23, yTextQR);
+      pdf.text(t.secName, leftTextQR + 27, yTextQR);
     }
 
     // ===== TABLE =====
-    if (t.secName) {
+    if (t.tableNum) {
       yTextQR += 14;
       pdf.setTextColor(...GREEN_LABEL);
       pdf.text("Bàn/Table:", leftTextQR, yTextQR);
       pdf.setTextColor(...TEXT_DARK);
-      pdf.text(t.tableNum + "", leftTextQR + 42, yTextQR);
+      pdf.text(t.tableNum + "", leftTextQR + 49, yTextQR);
     }
 
+    if (t.restaurantName) {
+      pdf.setFontSize(9);
+      yTextQR += 14;
+      pdf.setTextColor(...GREEN_LABEL);
+      pdf.text("Thời gian sử dụng nhà hàng:", leftTextQR, yTextQR);
+      pdf.setTextColor(...TEXT_DARK);
+      pdf.text(t.date_use, leftTextQR + 86, yTextQR);
+    }
+
+    pdf.setFontSize(11);
     y += 145;
+
     pdf.setTextColor(...GREEN_LABEL);
     // ===== Media Code =====
     pdf.text("Media Code:", leftX, y);

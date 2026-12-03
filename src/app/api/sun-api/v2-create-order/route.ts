@@ -63,7 +63,7 @@ export async function POST(req: Request) {
         );
         const siteName: any = get(ticketBuild, [0, "siteName"]);
         await Promise.allSettled([
-          supabaseAdmin.from(DB_TABLE_NAME.TICKETS).insert(ticketBuild).select(),
+          supabaseAdmin.from(DB_TABLE_NAME.TICKETS).insert(ticketBuild),
           supabaseAdmin.from(DB_TABLE_NAME.EMAIL_QUEUE).insert({
             email: email,
             order_id: order_id,

@@ -111,6 +111,7 @@ export type TicketResultQRType = {
   secName: string;
   secNum: number;
   reservationNo: string;
+  showTime?: string;
 };
 
 export type PromotionType = {
@@ -224,6 +225,7 @@ export type ProductSubmitType = {
   personType: string;
   restaurantName?: string;
   time: string;
+  showTime?: string;
 };
 
 export type SubmitSelectTicket = {
