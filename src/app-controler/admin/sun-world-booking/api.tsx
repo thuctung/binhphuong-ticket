@@ -1,6 +1,7 @@
 import api from "@/axios";
 import {
   GET_PROFILE_BY_ORDER,
+  GET_TICKETS_SUCCESS,
   RH_GET_ORDER_BY_THIRD_PARTY,
   RH_GET_PRICE_ORDER_ITEM,
   RH_GET_PROFILE_BY_EMAIL,
@@ -215,20 +216,31 @@ export const updateOrderItemCancel = async (payload: UpdateOrderItemCancelSubmit
   }
 };
 
-
-export const getAffProductPriceOrder =async(thirpary:string,productCode:string) =>{
-try {
-  setGlobalLoading(true)
+export const getAffProductPriceOrder = async (thirpary: string, productCode: string) => {
+  try {
+    setGlobalLoading(true);
     const { data } = await api.post(RH_GET_PRICE_ORDER_ITEM, {
       thirpary,
-      productCode
+      productCode,
     });
     return data;
   } catch (error) {
     setToastMessage("Có lỗi xảy ra");
+  } finally {
+    setGlobalLoading(false);
   }
-  finally{
-  setGlobalLoading(false)
+};
 
+export const getTicketsSuccess = async (orderCode: string) => {
+  try {
+    setGlobalLoading(true);
+    const { data } = await api.post(GET_TICKETS_SUCCESS, {
+      orderCode,
+    });
+    return data;
+  } catch (error) {
+    setToastMessage("Có lỗi xảy ra");
+  } finally {
+    setGlobalLoading(false);
   }
-}
+};

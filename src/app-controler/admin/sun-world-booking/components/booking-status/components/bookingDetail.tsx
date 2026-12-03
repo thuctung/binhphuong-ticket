@@ -34,6 +34,7 @@ import {
   checkUsegeTicket,
   getCharegeRefund,
   getOrderByThirdPartyCode,
+  getTicketsSuccess,
   refundTicket,
   saveRefundHistory,
   updateOrderItemCancel,
@@ -131,14 +132,13 @@ export default function BookingDetailCard({
   const usageDate = get(items, [0, "usageDate"]) || "";
 
   const handleDownloadFile = async () => {
-    const date_use = get(booking, ["items", 0, "usageDate"]);
-    const result: TicketResultQRType[] | any = rebuildDataTicket(
-      booking,
-      null,
-      dayjs(date_use, SERVER_DATE_FORMAT).format(BASIC_DATE_FORMAT)
-    );
-    const { focTickets, customerTickets } = getTicketFOCAndCutomer(result);
-    await downloadTicketPDF(customerTickets, focTickets);
+    const result = await getTicketsSuccess(booking.orderCode);
+    if (result) {
+      const { focTickets, customerTickets } = getTicketFOCAndCutomer(result);
+      await downloadTicketPDF(customerTickets, focTickets);
+    } else {
+      toast.error("Không tìm thấy thông tin vé");
+    }
   };
 
   const [ticketMap, setTicketMap] = useState<Map<string, string[]>>(new Map());
@@ -309,9 +309,11 @@ export default function BookingDetailCard({
     setTicketMap(new Map([]));
   }, [booking]);
 
+  console.log("orderStatus", orderStatus);
+
   return (
     <div className="w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      {orderStatus === STATUS_COMMON_TYPE.SUCCESS && (
+      {orderStatus === "success" && (
         <div className="flex items-center justify-end gap-3 px-5 pt-5">
           <button
             onClick={handleDownloadFile}

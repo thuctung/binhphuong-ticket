@@ -130,6 +130,8 @@ export const RH_UPDATE_ORDER_ITEM_CANCLE = "/api/auth/admin/refun-ticket/update-
 
 export const RH_GET_PRICE_ORDER_ITEM = "/api/auth/admin/refun-ticket/get-price-order-item";
 
+export const GET_TICKETS_SUCCESS = "/api/auth/admin/history/get-tickets-success";
+
 // Sun API
 export const LOGIN_SUN_SYSTEM = "/api/auth/affiliate/get-ticket/login-sun-system";
 
