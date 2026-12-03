@@ -20,6 +20,7 @@
   "add_to_cart": "장바구니에 담기",
   "learn_more": "자세히 알아보기",
   "ticket_multiple": "티켓은 다음 수량의 배수로 구매해야 합니다",
+  "minimumQuantity": "최소 수량은",
   "search_placeholder": "검색어를 입력하세요...",
   "quantity": "수량",
   "view_details": "자세히 보기",

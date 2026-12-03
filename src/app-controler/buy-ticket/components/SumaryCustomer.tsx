@@ -9,6 +9,7 @@ import { ProductInCartType } from "@/types/ticket";
 import { useCartStore } from "@/stores/useCartStore";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "@/lib/i18n/client";
+import { toast } from "react-toastify";
 
 type OrderSummaryProps = {
   siteName: string;
@@ -39,6 +40,18 @@ export default function SummaryCustomer({ siteName }: OrderSummaryProps) {
   };
 
   const moveToCartPage = () => {
+    if (listProduct.length) {
+      listProduct.forEach((item) => {
+        if (item.product.minQuantity && item.quantity < item.product.minQuantity) {
+          toast.error(
+            `${item.product.name} ${t("buyticket.minimumQuantity")}: ${item.product.minQuantity}`
+          );
+          throw new Error(
+            `Số  vé ${item.product.name} phải mua tối thiểu là ${item.product.minQuantity}`
+          );
+        }
+      });
+    }
     route.push("/cart");
   };
 

@@ -32,6 +32,7 @@ import AffilateBooking from "./Affilate";
 import { useCommonStore } from "@/stores/useCommonStore";
 import { useCartStore } from "@/stores/useCartStore";
 import { ROLES } from "@/commons/constant";
+import { toast } from "react-toastify";
 
 const initFormValues = {
   email: "",
@@ -151,6 +152,12 @@ export default function GetTicketForm({
   const handleBuyTicket = () => {
     setLoading(true);
     const products: ProductSubmitType[] = selectedLines.map((item) => {
+      if (item.minQuantity && quantities[item.code] < item.minQuantity) {
+        toast.error(`Số  vé ${item.name} phải mua tối thiểu là ${item.minQuantity}`);
+        setLoading(false);
+        throw new Error(`Số  vé ${item.name} phải mua tối thiểu là ${item.minQuantity}`);
+      }
+
       const priceSell = getPriceAgentAndMultiple(item, formType, mapAgentPrice, agentPriceDefault);
       const publicPrice =
         item.multiple > 1 ? Math.ceil(item.publicPrice / item.multiple) : item.publicPrice;

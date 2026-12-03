@@ -119,6 +119,12 @@ const TicketCard = React.memo(
                 {`Số vé phải là bội của: ${ticket.multiple}`}
               </p>
             ) : null}
+
+            {(ticket?.minQuantity || 1) > 1 ? (
+              <p className="mt-0.5 text-right text-[11px] text-[#ff006c]">
+                {`Số vé tối thiểu là: ${ticket.minQuantity}`}
+              </p>
+            ) : null}
           </div>
         </div>
       </article>

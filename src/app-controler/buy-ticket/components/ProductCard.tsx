@@ -156,6 +156,14 @@ export default function ProductCard({ product, quantity, lisCategory }: Props) {
             ) : null}
           </div>
 
+          <div>
+            {product.minQuantity && product.minQuantity > 1 ? (
+              <p className="w-full  text-right text-[12px] text-[#ff006c]">
+                {t("buyticket.minimumQuantity")}: {product.minQuantity}
+              </p>
+            ) : null}
+          </div>
+
           {/* Hành động */}
           <div className="mt-4 flex justify-end md:max-w-md">
             <button

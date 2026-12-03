@@ -47,7 +47,8 @@ const CartItem = ({ item, idx }: CartItemProps) => {
 
   const onDecrease = () => {
     const value = normalize(quantity - step);
-    addItem({ product, quantity: value });
+    let result = value < item.product.minQuantity! ? item.product.minQuantity! : value;
+    addItem({ product, quantity: result });
   };
 
   const onRemove = () => {
@@ -109,12 +110,18 @@ const CartItem = ({ item, idx }: CartItemProps) => {
               type="button"
               onClick={onIncrease}
               aria-label="Tăng số lượng"
-              className="flex h-8 w-8 items-center justify-center rounded-full text-slate-600 hover:bg-slate-100"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Plus className="h-4 w-4" />
             </button>
           </div>
-
+          <div>
+            {item.product.minQuantity && item.product.minQuantity > 1 ? (
+              <p className="w-full  text-right text-[12px] text-[#ff006c]">
+                {t("buyticket.minimumQuantity")}: {item.product.minQuantity}
+              </p>
+            ) : null}
+          </div>
           <div className="ml-auto text-right">
             <p className="text-[15px] font-bold text-[#1c5b41] tabular-nums sm:text-base">
               {formatVND((item.product.pinalPrice || 0) * item.quantity)}
