@@ -29,7 +29,7 @@ import { CartItemList } from "./components/CartItemList";
 import { OrderSummary } from "./components/OrderSummary";
 import { PaymentMethods } from "./components/PaymentMethods";
 import { RouteDecor } from "./components/RouteDecor";
-import { Coupon, PaymentMethodId, CreatedOrder } from "./types";
+import { Coupon, PaymentMethodId, CreatedOrder, PaymentInfoSubmitType } from "./types";
 import { CustomerForm } from "./components/CustomerForm";
 import { validateCustomer } from "./components/customer";
 import { getSideItem } from "../admin/product-mgt/contants";
@@ -42,7 +42,7 @@ import {
 import { ClientOrderItem, CustomerOrderType } from "../checkout-client/type";
 
 import BankTransferQR from "../affi/topup/components/qrToBank";
-import { paymentMomo, paymentOnePay } from "./apis";
+import { getQRPayment, paymentMomo, paymentOnePay } from "./apis";
 import {
   CURRENT_ORDER_DATA,
   getTicketForCustomer,
@@ -258,7 +258,9 @@ export default function CartController() {
       siteCode: site_code,
       paymentType: payment!,
       paymentCode,
-      orderCode, // in system use thirdPartyNum for ordercde
+      orderCode, // in system use thirdPartyNum for ordercde,
+      need_payment: totalPayment,
+      in_system,
     };
     const orderID = await customerCreateOrderTicket(dataSubmit);
 
@@ -292,7 +294,15 @@ export default function CartController() {
           break;
         }
         default: {
+          const paymentInfo: PaymentInfoSubmitType = {
+            orderCode,
+            amount: totalPayment,
+            paymentCode,
+          };
+          const qr = await getQRPayment(paymentInfo);
+          console.log("qr", qr);
           const qrLink = getBankInfo(totalPayment, paymentCode);
+
           setQRPayment({
             qr: qrLink,
             code: paymentCode,
