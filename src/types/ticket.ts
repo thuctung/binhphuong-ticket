@@ -204,6 +204,7 @@ export interface ProductBanaType {
   min_quantity?: number;
   pinalPrice?: number;
   minQuantity?: number;
+  showTime?: string;
 }
 
 export type ProductInCartType = {

@@ -176,6 +176,7 @@ export default function GetTicketForm({
         siteName: item?.site?.name || siteName?.name || "",
         personType: item.personType,
         time: `${item?.openTime || ""}-${item?.closeTime || ""}`,
+        showTime: item.showTime,
       };
     });
     const in_system = listSite.find((item) => item.code === siteCode)?.in_system || false;
