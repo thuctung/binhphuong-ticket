@@ -17,6 +17,7 @@ const schema = z.object({
   SUN_AUTHEN_URL: z.string().min(1),
   SUN_SCOPE: z.string().min(1),
   SEND_MAIL_ADMIN: z.string().min(1),
+  VERCEL_DEPLOY_HOOK: z.string().min(1),
   NCB_SERVICE_URL: z.string().min(1),
   NCB_CLIENT_ID: z.string().min(1),
   NCB_GRANT_TYPE: z.string().min(1),
@@ -46,6 +47,7 @@ export const env = schema.parse({
 
   SEND_MAIL_KEY: process.env.SEND_MAIL_KEY,
   SEND_MAIL_ADMIN: process.env.SEND_MAIL_ADMIN,
+  VERCEL_DEPLOY_HOOK: process.env.VERCEL_DEPLOY_HOOK,
 
   NCB_SERVICE_URL: process.env.NCB_SERVICE_URL,
   NCB_CLIENT_ID: process.env.NCB_CLIENT_ID,
