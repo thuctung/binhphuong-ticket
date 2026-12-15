@@ -6,15 +6,12 @@ import { NextResponse } from "next/server";
 const secret = env.NCB_PAY_SECRET_KEY;
 
 export async function POST(req: any) {
-  console.log("secret", secret);
-
   try {
     const authenWebhook = req.headers.get("authorization");
-    const body = {
-      code: "12123213",
-      transferAmount: 12312321,
-    };
-    console.log("req", req);
+
+    const body = await req.json();
+
+    console.log("body", body);
 
     if (secret !== authenWebhook) {
       return NextResponse.json({ error: "Không đúng bảo mật" }, { status: 500 });
@@ -65,12 +62,13 @@ export async function POST(req: any) {
     } else {
       resMessage = "Không tìm thấy mã thanh toán phù hợp";
     }
+
     if (resMessage) {
       return NextResponse.json({ error: resMessage }, { status: 200 });
     }
+
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (err) {
-    console.log("err", err);
     return NextResponse.json({ error: err }, { status: 500 });
   }
 }
