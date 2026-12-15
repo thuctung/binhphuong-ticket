@@ -172,6 +172,7 @@ export default function GetTicketForm({
         productsName: item.name,
         publicPrice: publicPrice,
         unitPrice: priceSell,
+        price: priceSell,
         restaurantName: item?.restaurantName || "",
         siteName: item?.site?.name || siteName?.name || "",
         personType: item.personType,

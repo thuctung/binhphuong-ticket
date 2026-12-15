@@ -227,6 +227,7 @@ export type ProductSubmitType = {
   restaurantName?: string;
   time: string;
   showTime?: string;
+  price: number;
 };
 
 export type SubmitSelectTicket = {
