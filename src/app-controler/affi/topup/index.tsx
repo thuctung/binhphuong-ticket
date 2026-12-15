@@ -74,6 +74,7 @@ export default function AffiliateTopupPageControl() {
           },
           (payload) => {
             if (payload.new.status === STATUS_COMMON_TYPE.COMPLETED) {
+              handleSubmitTopup();
               handleGetHistory();
               sv_getCurrentProfile(profile.user_id);
             } else if (payload.new.status === STATUS_COMMON_TYPE.FAILED) {
