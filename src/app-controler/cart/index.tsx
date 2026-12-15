@@ -300,8 +300,8 @@ export default function CartController() {
             amount: totalPayment,
             paymentCode,
           };
-          const qr = await getQRPayment(paymentInfo);
-          console.log("qr", qr);
+          // const qr = await getQRPayment(paymentInfo);
+          // console.log("qr", qr);
           const qrLink = getBankInfo(totalPayment, paymentCode);
 
           setQRPayment({
