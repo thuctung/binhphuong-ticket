@@ -18,6 +18,12 @@ const schema = z.object({
   SUN_SCOPE: z.string().min(1),
   SEND_MAIL_ADMIN: z.string().min(1),
   VERCEL_DEPLOY_HOOK: z.string().min(1),
+  NCB_SERVICE_URL: z.string().min(1),
+  NCB_CLIENT_ID: z.string().min(1),
+  NCB_GRANT_TYPE: z.string().min(1),
+  NCB_USERNAME: z.string().min(1),
+  NCB_PASSWORD: z.string().min(1),
+  NCB_PAY_SECRET_KEY: z.string().min(1),
 });
 
 export const env = schema.parse({
@@ -36,10 +42,17 @@ export const env = schema.parse({
   SUN_SCOPE: process.env.SUN_SCOPE,
 
   SEA_PAY_SECRET_KEY: process.env.SEA_PAY_SECRET_KEY,
+  NCB_PAY_SECRET_KEY: process.env.NCB_PAY_SECRET_KEY,
 
   SEND_MAIL_KEY: process.env.SEND_MAIL_KEY,
   SEND_MAIL_ADMIN: process.env.SEND_MAIL_ADMIN,
   VERCEL_DEPLOY_HOOK: process.env.VERCEL_DEPLOY_HOOK,
+
+  NCB_SERVICE_URL: process.env.NCB_SERVICE_URL,
+  NCB_CLIENT_ID: process.env.NCB_CLIENT_ID,
+  NCB_GRANT_TYPE: process.env.NCB_GRANT_TYPE,
+  NCB_USERNAME: process.env.NCB_USERNAME,
+  NCB_PASSWORD: process.env.NCB_PASSWORD,
 });
 
 export const profileSchema = z.object({

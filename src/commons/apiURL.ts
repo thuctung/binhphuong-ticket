@@ -166,3 +166,7 @@ export const CREATE_PAYMENT_WITH_ONEPAY = "/api/onepay/create";
 export const ORDER_ITEM_AFTER_PAYMENT = "/api/public/get-order-detail";
 export const CUSTOMER_CLAIM_ORDER = "/api/public/claim-order";
 export const UPDATE_PAYMENT_STATUS = "/api/public/update-payment-status";
+
+// NCB
+
+export const GET_QR_PAYMENT_INFO = "/api/get-payment-info";

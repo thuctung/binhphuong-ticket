@@ -33,6 +33,7 @@ import { useCommonStore } from "@/stores/useCommonStore";
 import { useCartStore } from "@/stores/useCartStore";
 import { ROLES } from "@/commons/constant";
 import { toast } from "react-toastify";
+import { getSideItem } from "@/app-controler/admin/product-mgt/contants";
 
 const initFormValues = {
   email: "",
@@ -157,7 +158,7 @@ export default function GetTicketForm({
         setLoading(false);
         throw new Error(`Số  vé ${item.name} phải mua tối thiểu là ${item.minQuantity}`);
       }
-
+      const siteName = getSideItem(siteCode, listSite);
       const priceSell = getPriceAgentAndMultiple(item, formType, mapAgentPrice, agentPriceDefault);
       const publicPrice =
         item.multiple > 1 ? Math.ceil(item.publicPrice / item.multiple) : item.publicPrice;
@@ -171,10 +172,12 @@ export default function GetTicketForm({
         productsName: item.name,
         publicPrice: publicPrice,
         unitPrice: priceSell,
+        price: priceSell,
         restaurantName: item?.restaurantName || "",
-        siteName: item?.site?.name || siteCode,
+        siteName: item?.site?.name || siteName?.name || "",
         personType: item.personType,
         time: `${item?.openTime || ""}-${item?.closeTime || ""}`,
+        showTime: item.showTime,
       };
     });
     const in_system = listSite.find((item) => item.code === siteCode)?.in_system || false;

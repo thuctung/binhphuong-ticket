@@ -6,11 +6,11 @@ import { ParamCreateTicketAgentType } from "@/types/ticket";
 
 export async function POST(req: Request) {
   const body: ParamCreateTicketAgentType = await req.json();
-  const { user_id, items, total_amount, date_use, email, side_code, thirdPartyNumber } = body;
+  const { user_id, products, total_amount, date_use, email, side_code, thirdPartyNumber } = body;
 
   const { data, error } = await supabaseAdmin.rpc(DB_TABLE_NAME.FUNC_CREATE_ORDER_PENDING, {
     p_user_id: user_id,
-    p_list_ticket_submit: items,
+    p_list_ticket_submit: products,
     p_total_amount: total_amount,
     p_user_email: email,
     p_date_use: date_use,

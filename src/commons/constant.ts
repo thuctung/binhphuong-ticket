@@ -178,6 +178,10 @@ export const SUN_GROUP = {
   serviceURL: process.env.NEXT_PUBLIC_SUN_SERVICE_URL || "",
 };
 
+export const NCB_BANK = {
+  serviceURL: process.env.NCB_SERVICE_URL,
+};
+
 export const SUN_GET_TOKEN_URL =
   "https://sunworldb2cdev.b2clogin.com/sunworldb2cdev.onmicrosoft.com/B2C_1_ropc/oauth2/v2.0/token";
 

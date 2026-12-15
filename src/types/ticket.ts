@@ -153,7 +153,7 @@ export type TicketSubmitAgentType = {
 
 export type ParamCreateTicketAgentType = {
   user_id: string;
-  items: TicketSubmitAgentType[];
+  products: ProductSubmitType[];
   total_amount: number;
   date_use: string;
   email: string;
@@ -204,6 +204,7 @@ export interface ProductBanaType {
   min_quantity?: number;
   pinalPrice?: number;
   minQuantity?: number;
+  showTime?: string;
 }
 
 export type ProductInCartType = {
@@ -226,6 +227,7 @@ export type ProductSubmitType = {
   restaurantName?: string;
   time: string;
   showTime?: string;
+  price: number;
 };
 
 export type SubmitSelectTicket = {

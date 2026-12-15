@@ -3,7 +3,7 @@ import { env } from "@/lib/env";
 import { supabaseAdmin } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
 
-const secret = env.SEA_PAY_SECRET_KEY;
+const secret = env.NCB_PAY_SECRET_KEY;
 
 export async function POST(req: any) {
   try {
@@ -13,8 +13,10 @@ export async function POST(req: any) {
     if (`Apikey ${secret}` !== authenWebhook) {
       return NextResponse.json({ error: "Không đúng bảo mật" }, { status: 500 });
     }
+
     const payment_content = body.code || "";
     const transferAmount = Number(body.transferAmount);
+
     const parts = payment_content.trim().split(/\s+/);
     const payment_code = parts[0];
     let resMessage = "";

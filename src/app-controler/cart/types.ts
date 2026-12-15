@@ -24,3 +24,9 @@ export type GetTicketCustomerType = {
   showLoading?: boolean;
   callback?: Function;
 };
+
+export type PaymentInfoSubmitType = {
+  orderCode: string;
+  amount: number;
+  paymentCode: string;
+};

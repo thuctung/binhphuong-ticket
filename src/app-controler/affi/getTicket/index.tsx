@@ -146,17 +146,10 @@ export default function GetTicketPageControler() {
 
     if (validByTicket) {
       const { products, totalMoney, date_use, siteCode, in_system, callback } = values;
-      const items: TicketSubmitAgentType[] = splitByQuantity(products).map((item) => ({
-        quantity: item.quantity,
-        price: Number(item.unitPrice),
-        product_code: item.productCode,
-        product_name: item.productsName,
-        date_use: date_use,
-      }));
 
       const thirdPartyNumber = generateThirdPartyCode(in_system);
       const params: ParamCreateTicketAgentType = {
-        items,
+        products,
         user_id: profile.user_id || "",
         date_use: dayjs(date_use, BASIC_DATE_FORMAT).format(SERVER_DATE_FORMAT),
         email: profile.email || "",
