@@ -154,6 +154,8 @@ export default function CheckoutControlerPage() {
         siteCode,
         paymentCode,
         paymentType: "qr",
+        need_payment: totalMoney,
+        in_system,
         orderCode: dataOrderSunWorld.orderCode || thirdPartyNum, // in system user thirdPartyNum for ordercde
       };
       const orderID = await customerCreateOrderTicket(dataSubmit);
