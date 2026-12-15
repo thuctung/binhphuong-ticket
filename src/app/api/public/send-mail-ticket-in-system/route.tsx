@@ -4,6 +4,7 @@ import resendMail from "@/axios/resendMail";
 import { PHONE_ADMIN } from "@/commons/constant";
 
 export async function POST(req: Request) {
+  if (env.ENVIRONMENT === "develop") return new Response("ok", { status: 200 });
   const body: SendTicketInSystemMailType = await req.json();
   const { email, listTicket, phone, dateUse, orderCode, paymentCode, siteName, fullName } = body;
   const adminMail = env.SEND_MAIL_ADMIN;

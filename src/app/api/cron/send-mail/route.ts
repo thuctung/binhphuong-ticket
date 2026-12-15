@@ -5,9 +5,12 @@ import { DB_TABLE_NAME, STATUS_COMMON_TYPE } from "@/commons/constant";
 import { downloadTicketPDFServer } from "@/helpers/ticket-server";
 import { getTicketFOCAndCutomer } from "@/app-controler/checkout-client/contants";
 import { MailQueueType } from "@/types/send-mail";
+import { env } from "process";
 
 export async function GET(req: Request) {
   try {
+    if (env.ENVIRONMENT === "develop") return new Response("ok", { status: 200 });
+
     const authHeader = req.headers.get("authorization");
     if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
       return new NextResponse("Unauthorized", { status: 401 });

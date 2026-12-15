@@ -24,6 +24,7 @@ const schema = z.object({
   NCB_USERNAME: z.string().min(1),
   NCB_PASSWORD: z.string().min(1),
   NCB_PAY_SECRET_KEY: z.string().min(1),
+  ENVIRONMENT: z.string().min(1),
 });
 
 export const env = schema.parse({
@@ -53,6 +54,7 @@ export const env = schema.parse({
   NCB_GRANT_TYPE: process.env.NCB_GRANT_TYPE,
   NCB_USERNAME: process.env.NCB_USERNAME,
   NCB_PASSWORD: process.env.NCB_PASSWORD,
+  ENVIRONMENT: process.env.NCB_PASSWORD,
 });
 
 export const profileSchema = z.object({

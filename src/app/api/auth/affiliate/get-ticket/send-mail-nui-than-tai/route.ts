@@ -8,6 +8,8 @@ import resendMail from "@/axios/resendMail";
 
 const adminMail = env.SEND_MAIL_ADMIN;
 export async function POST(req: Request) {
+  if (env.ENVIRONMENT === "develop") return new Response("ok", { status: 200 });
+
   const body: SendTicketInSystemMailType = await req.json();
   const {
     email,
