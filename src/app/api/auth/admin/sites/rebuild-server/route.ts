@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 
 export async function POST() {
   try {
-    const deployHook = process.env.VERCEL_DEPLOY_HOOK || "";
+    const deployHook = "";
 
     if (!deployHook) {
       return NextResponse.json({ message: "Lỗi chưa config server" }, { status: 500 });
