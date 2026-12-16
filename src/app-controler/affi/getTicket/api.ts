@@ -11,8 +11,6 @@ import { CommonType } from "@/types";
 import { ParamCreateTicketAgentType, ResTicketFormatType } from "@/types/ticket";
 import { get } from "lodash";
 import { CreateOrderSunGroupPayload, SendTicketInSystemMailType } from "./type";
-import sunWorldApi from "@/axios/sunworldApi";
-import sunWorldApiClient from "@/axios/sunClient";
 
 const { setToastMessage, setGlobalLoading }: CommonType | any = useCommonStore.getState();
 

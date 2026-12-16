@@ -156,6 +156,7 @@ export default function GetTicketPageControler() {
         total_amount: totalMoney,
         side_code: siteCode,
         thirdPartyNumber,
+        in_system,
       };
 
       const order_id = await createOrderTicket(params);
