@@ -159,6 +159,7 @@ export type ParamCreateTicketAgentType = {
   email: string;
   side_code: string;
   thirdPartyNumber: string;
+  in_system: boolean;
 };
 
 export type TicketTypeLocation = {
