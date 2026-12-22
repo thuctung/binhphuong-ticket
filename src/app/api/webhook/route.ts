@@ -8,14 +8,18 @@ const secret = env.NCB_PAY_SECRET_KEY;
 export async function POST(req: any) {
   try {
     const authenWebhook = req.headers.get("authorization");
-    const body = await req.json();
+    const basicToken = Buffer.from(`${env.NCB_CLIENT_ID}:${env.NCB_PASSWORD}`).toString("base64");
 
-    if (`Apikey ${secret}` !== authenWebhook) {
+    if (basicToken !== authenWebhook) {
       return NextResponse.json({ error: "Không đúng bảo mật" }, { status: 500 });
     }
 
-    const payment_content = body.code || "";
-    const transferAmount = Number(body.transferAmount);
+    const body = await req.json();
+
+    const { ncb_order_id, payment_amount, signature } = body;
+
+    const payment_content = ncb_order_id || "";
+    const transferAmount = Number(payment_amount);
 
     const parts = payment_content.trim().split(/\s+/);
     const payment_code = parts[0];

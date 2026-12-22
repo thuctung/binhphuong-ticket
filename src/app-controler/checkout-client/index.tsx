@@ -69,7 +69,7 @@ export default function CheckoutControlerPage() {
   const [productSelected, setProductSelected] = useState<ProductSubmitType[]>([]);
 
   const [qrPaymant, setQRPayment] = useState<QRBankResponseType>({
-    qr: "",
+    content: "",
     code: "",
     amount: 0,
   });
@@ -164,7 +164,7 @@ export default function CheckoutControlerPage() {
       if (orderID) {
         const qrLink = getBankInfo(totalMoney, paymentCode);
         setQRPayment({
-          qr: qrLink,
+          content: qrLink,
           code: paymentCode,
           amount: totalMoney,
         });
@@ -313,15 +313,7 @@ export default function CheckoutControlerPage() {
         <Hero />
         <GetTicketForm onBuyTicket={confirmBuyTicket} formType={BOOKING_FORM_TYPE.CUSTOMER} />
       </div>
-      {openQR && (
-        <BankTransferQR
-          dataQR={qrPaymant}
-          isOpen={openQR}
-          onDone={handleDoneQR}
-          onCancle={handleCancleBooking}
-          mesage="Vui lòng đợi khi thanh toán và không tắt trình duyệt"
-        />
-      )}
+
       <LodingMessage loading={Boolean(loadingMessage)} messsage={loadingMessage} />
     </main>
   );

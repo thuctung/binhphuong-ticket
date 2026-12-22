@@ -17,32 +17,38 @@ export async function getValidNCBToken() {
   if (!data || !data.value || data.expires_at - now < 60) {
     return await refreshNCPToken();
   }
-
   return data.value;
 }
 
 export async function refreshNCPToken() {
-  const params = new URLSearchParams();
-
-  params.append("grant_type ", env.NCB_GRANT_TYPE);
-
-  const { data } = await axios.post(`${env.NCB_SERVICE_URL}/auth/token`, params, {
-    headers: {
-      "ncb-client-id": env.NCB_CLIENT_ID,
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-  });
-  console.log("refreshNCPToken", data);
-  if (data) {
-    const now = Math.floor(Date.now() / 1000);
-    const expiresAt = now + Number(data.expires_in);
-
-    await supabaseAdmin.from(DB_TABLE_NAME.SYSTEM_SETTINGS).upsert({
-      key: NCB_TOKEN_KEY,
-      value: data.access_token,
-      expires_at: expiresAt,
+  try {
+    const basicToken = Buffer.from(`${env.NCB_CLIENT_ID}:${env.NCB_PASSWORD}`).toString("base64");
+    console.log("basicToken", basicToken);
+    const params = new URLSearchParams();
+    params.append("grant_type", "client_credentials");
+    const { data } = await axios.post(`${env.NCB_PROXY_URL}/ncb/auth/token`, params, {
+      headers: {
+        Authorization: `Basic ${basicToken}`,
+        "ncb-client-id": env.NCB_CLIENT_ID,
+        "Content-Type": "application/x-www-form-urlencoded",
+        "x-proxy-key": env.NCB_PROXY_API_KEY,
+      },
     });
-    return data.access_token;
+
+    if (data) {
+      const now = Math.floor(Date.now() / 1000);
+      const expiresAt = now + Number(data.expires_in);
+
+      await supabaseAdmin.from(DB_TABLE_NAME.SYSTEM_SETTINGS).upsert({
+        key: NCB_TOKEN_KEY,
+        value: data.access_token,
+        expires_at: expiresAt,
+      });
+      return data.access_token;
+    }
+    return null;
+  } catch (e) {
+    console.log("e", e);
+    return null;
   }
-  return null;
 }

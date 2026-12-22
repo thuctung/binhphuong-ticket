@@ -14,6 +14,8 @@ import { useCommonStore } from "@/stores/useCommonStore";
 import { sv_getCurrentProfile } from "@/app-controler/login/api";
 import { CustomTable } from "@/components/ui/customs/table";
 import { columnsTopupAffHistory } from "./contant";
+import { PaymentInfoSubmitType } from "@/app-controler/cart/types";
+import { getQRPayment } from "@/app-controler/cart/apis";
 
 export default function AffiliateTopupPageControl() {
   const profile: ProfileType = useProfileStore((state: any) => state.profile);
@@ -42,11 +44,18 @@ export default function AffiliateTopupPageControl() {
     }
   };
 
-  const openTopup = (amount: number) => {
+  const openTopup = async (amount: number) => {
     const code = getCodeTopup();
-    const qrLink = getBankInfo(amount, code);
+
+    const paymentInfo: PaymentInfoSubmitType = {
+      orderCode: code,
+      amount: amount,
+      paymentCode: code,
+    };
+    const { data }: any = await getQRPayment(paymentInfo);
+
     setQR({
-      qr: qrLink,
+      content: data.viet_qr_content,
       code,
       amount,
     });
@@ -95,6 +104,7 @@ export default function AffiliateTopupPageControl() {
       {urlQR && isShowPopup && (
         <BankTransferQR
           dataQR={urlQR}
+          size={200}
           isOpen={isShowPopup}
           onDone={handleSubmitTopup}
           mesage="Vui lòng không thay đổi nội dung chuyển khoản"

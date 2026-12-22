@@ -22,7 +22,6 @@ import {
 import { downloadTicketPDF, generateThirdPartyCode } from "@/helpers/ticket";
 import { ProductSubmitType, TicketReponseType, TicketResultQRType } from "@/types/ticket";
 import { BASIC_DATE_FORMAT, SERVER_DATE_FORMAT } from "@/helpers/dateTime";
-import { getBankInfo } from "@/helpers/getQRBank";
 import { useTranslation } from "@/lib/i18n/client";
 
 import { CartItemList } from "./components/CartItemList";
@@ -77,7 +76,6 @@ export default function CartController() {
 
   const itemsCart = Array.from(items?.values?.() ?? []);
   const timeCancelOrderRef = useRef<NodeJS.Timeout | null>(null);
-  const chanenSupbase = useRef<any>(null);
 
   const profile: ProfileType = useProfileStore((state: any) => state.profile);
   const { showConfirm }: CommonType | any = useCommonStore.getState();
@@ -87,8 +85,8 @@ export default function CartController() {
     return sum + price * (t.quantity ?? 0);
   }, 0);
 
-  const [qrPaymant, setQRPayment] = useState<QRBankResponseType>({
-    qr: "",
+  const [qrPayment, setQRPayment] = useState<QRBankResponseType>({
+    content: "",
     code: "",
     amount: 0,
   });
@@ -300,12 +298,10 @@ export default function CartController() {
             amount: totalPayment,
             paymentCode,
           };
-          // const qr = await getQRPayment(paymentInfo);
-          // console.log("qr", qr);
-          const qrLink = getBankInfo(totalPayment, paymentCode);
+          const { data }: any = await getQRPayment(paymentInfo);
 
           setQRPayment({
-            qr: qrLink,
+            content: data.viet_qr_content,
             code: paymentCode,
             amount: totalPayment,
           });
@@ -391,17 +387,17 @@ export default function CartController() {
   };
 
   useEffect(() => {
-    if (!qrPaymant?.code) return;
+    if (!qrPayment?.code) return;
 
     const channel = clientSupbase
-      .channel(`check-payment-${qrPaymant.code}`)
+      .channel(`check-payment-${qrPayment.code}`)
       .on(
         "postgres_changes",
         {
           event: "UPDATE",
           schema: "public",
           table: "orders",
-          filter: `payment_code=eq.${qrPaymant.code}`,
+          filter: `payment_code=eq.${qrPayment.code}`,
         },
         (payload) => {
           const newData = payload.new;
@@ -427,7 +423,7 @@ export default function CartController() {
     return () => {
       clientSupbase.removeChannel(channel);
     };
-  }, [qrPaymant?.code]);
+  }, [qrPayment?.code]);
 
   const buttonLabel = submitting
     ? t("cart.processing")
@@ -512,7 +508,8 @@ export default function CartController() {
       </main>
       {openQR && (
         <BankTransferQR
-          dataQR={qrPaymant}
+          dataQR={qrPayment}
+          size={200}
           isOpen={openQR}
           onDone={handleDoneQR}
           onCancle={handleCancleBooking}

@@ -38,10 +38,26 @@ export const getQRPayment = async (payload: PaymentInfoSubmitType) => {
   try {
     setGlobalLoading(true);
     const { data }: any = await api.post(GET_QR_PAYMENT_INFO, payload);
-    return data;
+    return {
+      data: {
+        viet_qr_content:
+          "00020101021238630010A0000007270133000697041901191CTHN01jFTCHqcSEC0h0208QRIBFTTA5303704540712000005802VN623007071CTHN010815CMT1VLLN5N4616C63044446",
+        account_no: "1CTHN01jFTCHqcSEC0h",
+        account_name: "CTY HOANG NGUYEN",
+      },
+    };
   } catch (err: any) {
-    setToastMessage(err.response?.data?.error || err.message || "Lỗi khi tạo mã");
+    setToastMessage("Lỗi khi tạo mã");
   } finally {
     setGlobalLoading(false);
   }
+};
+
+const z = {
+  data: {
+    viet_qr_content:
+      "00020101021238630010A0000007270133000697041901191CTHN01jFTCHqcSEC0h0208QRIBFTTA5303704540712000005802VN623007071CTHN010815CMT1VLLN5N4616C63044446",
+    account_no: "1CTHN01jFTCHqcSEC0h",
+    account_name: "CTY HOANG NGUYEN",
+  },
 };
