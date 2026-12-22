@@ -300,17 +300,17 @@ export default function CartController() {
             amount: totalPayment,
             paymentCode,
           };
-          // const qr = await getQRPayment(paymentInfo);
-          // console.log("qr", qr);
-          const qrLink = getBankInfo(totalPayment, paymentCode);
+          const qr = await getQRPayment(paymentInfo);
+          console.log("qr", qr);
+          // const qrLink = getBankInfo(totalPayment, paymentCode);
 
-          setQRPayment({
-            qr: qrLink,
-            code: paymentCode,
-            amount: totalPayment,
-          });
-          setOpenQR(true);
-          setCurrentOrderData(orderData);
+          // setQRPayment({
+          //   qr: qrLink,
+          //   code: paymentCode,
+          //   amount: totalPayment,
+          // });
+          // setOpenQR(true);
+          // setCurrentOrderData(orderData);
         }
       }
 

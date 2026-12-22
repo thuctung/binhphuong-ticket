@@ -18,13 +18,18 @@ const schema = z.object({
   SUN_SCOPE: z.string().min(1),
   SEND_MAIL_ADMIN: z.string().min(1),
   VERCEL_DEPLOY_HOOK: z.string().min(1),
+  ENVIRONMENT: z.string().min(1),
+
   NCB_SERVICE_URL: z.string().min(1),
   NCB_CLIENT_ID: z.string().min(1),
-  NCB_GRANT_TYPE: z.string().min(1),
-  NCB_USERNAME: z.string().min(1),
   NCB_PASSWORD: z.string().min(1),
+  NCB_MID: z.string().min(1),
+  NCB_TID: z.string().min(1),
+  NCB_ACCT: z.string().min(1),
+  NCB_CIF: z.string().min(1),
+  NCB_PARTNER_ID: z.string().min(1),
+
   NCB_PAY_SECRET_KEY: z.string().min(1),
-  ENVIRONMENT: z.string().min(1),
 });
 
 export const env = schema.parse({
@@ -49,12 +54,16 @@ export const env = schema.parse({
   SEND_MAIL_ADMIN: process.env.SEND_MAIL_ADMIN,
   VERCEL_DEPLOY_HOOK: process.env.VERCEL_DEPLOY_HOOK,
 
+  ENVIRONMENT: process.env.ENVIRONMENT,
+
   NCB_SERVICE_URL: process.env.NCB_SERVICE_URL,
   NCB_CLIENT_ID: process.env.NCB_CLIENT_ID,
-  NCB_GRANT_TYPE: process.env.NCB_GRANT_TYPE,
-  NCB_USERNAME: process.env.NCB_USERNAME,
   NCB_PASSWORD: process.env.NCB_PASSWORD,
-  ENVIRONMENT: process.env.NCB_PASSWORD,
+  NCB_MID: process.env.NCB_MID,
+  NCB_TID: process.env.NCB_TID,
+  NCB_ACCT: process.env.NCB_ACCT,
+  NCB_CIF: process.env.NCB_CIF,
+  NCB_PARTNER_ID: process.env.NCB_PARTNER_ID,
 });
 
 export const profileSchema = z.object({
