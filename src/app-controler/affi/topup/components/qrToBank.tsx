@@ -9,8 +9,11 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { CODE_BANK } from "@/commons/code-bank";
 import { useTranslation } from "@/lib/i18n/client";
+import QRCode from "qrcode";
 
 import Countdown from "./countdown";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 
 type BankTransferQRProps = {
   dataQR: QRBankResponseType;
@@ -18,23 +21,27 @@ type BankTransferQRProps = {
   onCancle?: () => void;
   isOpen: boolean;
   mesage?: string;
+  size: number;
 };
 
 export default function BankTransferQR({
   dataQR,
   isOpen,
   mesage,
+  size,
   onDone,
   onCancle,
 }: BankTransferQRProps) {
   const { t } = useTranslation();
+  const [qrImage, setQrImage] = useState("");
+
   const copy = (text?: string) => {
     if (text) {
       navigator.clipboard.writeText(text);
     }
   };
   const downloadQR = async () => {
-    const response = await fetch(dataQR.qr);
+    const response = await fetch(qrImage);
     const blob = await response.blob();
 
     const url = window.URL.createObjectURL(blob);
@@ -48,6 +55,27 @@ export default function BankTransferQR({
     window.URL.revokeObjectURL(url);
   };
 
+  useEffect(() => {
+    if (!dataQR.content) {
+      setQrImage("");
+      return;
+    }
+
+    QRCode.toDataURL(dataQR.content, {
+      width: size,
+      margin: 2,
+      errorCorrectionLevel: "M",
+      type: "image/png",
+    })
+      .then(setQrImage)
+      .catch((error) => {
+        console.error("Generate VietQR failed:", error);
+        setQrImage("");
+      });
+  }, [dataQR.content, size]);
+
+  if (!qrImage) return null;
+
   return (
     <Dialog open={isOpen}>
       <DialogTitle>BankTransferQR</DialogTitle>
@@ -56,7 +84,14 @@ export default function BankTransferQR({
         style={{ maxHeight: "95vh", overflowY: "auto", zIndex: 9999 }}
       >
         <div className="space-y-4">
-          <img src={dataQR.qr} className="w-64 mx-auto" />
+          <Image
+            alt=""
+            src="/icons/logo-vietqr.webp"
+            width={300}
+            height={50}
+            className="w-44 mx-auto mb-0"
+          />
+          <img src={qrImage} className="w-44 mx-auto" />
           <div className="flex justify-center gap-2">
             <button
               onClick={downloadQR}

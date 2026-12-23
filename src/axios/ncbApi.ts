@@ -4,7 +4,7 @@ import { getValidNCBToken } from "@/helpers/getTokenNCB";
 import { env } from "@/lib/env";
 
 const ncbApi = axios.create({
-  baseURL: NCB_BANK.serviceURL,
+  baseURL: env.NCB_SERVICE_URL,
   timeout: 500000,
   withCredentials: true,
   headers: {

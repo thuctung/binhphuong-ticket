@@ -16,7 +16,7 @@ export type TopupHistoryResponseType = {
 };
 
 export type QRBankResponseType = {
-  qr: string;
+  content: string;
   code: string;
   amount: number;
   orderId?: string;

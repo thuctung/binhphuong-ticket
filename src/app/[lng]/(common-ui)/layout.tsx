@@ -18,7 +18,7 @@ export default async function RootLayout({
       {children}
       <Footer lng={lng} />
       <ConfirmProvider />
-      <CookieConsent privacyUrl="/privacy" />
+      {/* <CookieConsent privacyUrl="/privacy" /> */}
     </main>
   );
 }
