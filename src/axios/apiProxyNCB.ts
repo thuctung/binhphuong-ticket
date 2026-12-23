@@ -10,6 +10,7 @@ const apiNCB = axios.create({
     "ncb-client-id": env.NCB_CLIENT_ID,
     "Content-Type": "application/json",
     "x-proxy-key": env.NCB_PROXY_API_KEY,
+    "x-ncb-environment": env.ENVIRONMENT,
   },
 });
 

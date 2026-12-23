@@ -23,7 +23,6 @@ export async function getValidNCBToken() {
 export async function refreshNCPToken() {
   try {
     const basicToken = Buffer.from(`${env.NCB_CLIENT_ID}:${env.NCB_PASSWORD}`).toString("base64");
-    console.log("basicToken", basicToken);
     const params = new URLSearchParams();
     params.append("grant_type", "client_credentials");
     const { data } = await axios.post(`${env.NCB_PROXY_URL}/ncb/auth/token`, params, {
@@ -32,6 +31,7 @@ export async function refreshNCPToken() {
         "ncb-client-id": env.NCB_CLIENT_ID,
         "Content-Type": "application/x-www-form-urlencoded",
         "x-proxy-key": env.NCB_PROXY_API_KEY,
+        "x-ncb-environment": env.ENVIRONMENT,
       },
     });
 
