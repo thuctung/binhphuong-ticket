@@ -8,6 +8,7 @@ import { NextResponse } from "next/server";
 const secret = env.NCB_PAY_SECRET_KEY;
 
 export async function POST(req: any) {
+  let paymenCode = "";
   try {
     const authenWebhook = req.headers.get("authorization");
     const basicToken = Buffer.from(`${env.NCB_CLIENT_ID}:${env.NCB_PASSWORD}`).toString("base64");
@@ -29,6 +30,7 @@ export async function POST(req: any) {
 
     const parts = payment_content.trim().split(/\s+/);
     const payment_code = parts[0];
+    paymenCode = payment_code;
     let resMessage = "";
 
     if (payment_code) {
@@ -72,14 +74,40 @@ export async function POST(req: any) {
     }
 
     if (resMessage) {
+      await supabaseAdmin.from("system_logs").upsert({
+        message: resMessage,
+      });
       return NextResponse.json({ error: resMessage }, { status: 200 });
     }
 
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (err) {
-    await supabaseAdmin.from("system_logs").upsert({
-      message: err?.toString(),
-    });
-    return NextResponse.json({ error: err }, { status: 500 });
+    const { data, error: logError } = await supabaseAdmin
+      .from("system_logs")
+      .insert({
+        message: err instanceof Error ? (err.stack ?? err.message) : String(err),
+      })
+      .select();
+
+    console.error("Original error:", err);
+    console.error("Supabase log error:", logError);
+    console.log("Log inserted:", data);
+
+    await supabaseAdmin
+      .from(DB_TABLE_NAME.ORDERS)
+      .update({
+        status_payment: "SUCCESS",
+        paid_at: new Date().toISOString(),
+        description: "lÔI THANH TOÁN",
+      })
+      .eq("payment_code", paymenCode);
+
+    return NextResponse.json(
+      {
+        error: err instanceof Error ? err.message : String(err),
+        logError,
+      },
+      { status: 500 }
+    );
   }
 }
