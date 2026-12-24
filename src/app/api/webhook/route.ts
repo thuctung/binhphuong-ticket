@@ -10,21 +10,19 @@ const secret = env.NCB_PAY_SECRET_KEY;
 export async function POST(req: any) {
   let paymenCode = "";
   try {
-    const authenWebhook = req.headers.get("authorization");
-    const basicToken = Buffer.from(`${env.NCB_CLIENT_ID}:${env.NCB_PASSWORD}`).toString("base64");
-
-    if (basicToken !== authenWebhook) {
+    const authHeader = req.headers.get("authorization") ?? "";
+    const expected = `Basic ${Buffer.from(`${env.NCB_CLIENT_ID}:${env.NCB_PASSWORD}`).toString("base64")}`;
+    let payload: NcbCallbackType;
+    payload = await req.json();
+    if (authHeader !== expected) {
       await supabaseAdmin
         .from("system_logs")
         .insert({
-          message: `Không đúng bảo mật: ${authenWebhook}`,
+          message: `Không đúng bảo mật: ${authHeader} ${JSON.stringify(payload)}`,
         })
         .select();
       return NextResponse.json({ error: "Không đúng bảo mật" }, { status: 500 });
     }
-
-    let payload: NcbCallbackType;
-    payload = await req.json();
 
     if (!verifyNcbSignature(payload)) {
       return Response.json({ message: "Invalid signature" }, { status: 401 });
