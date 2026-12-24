@@ -14,23 +14,30 @@ export async function POST(req: any) {
     const expected = `Basic ${Buffer.from(`${env.NCB_CLIENT_ID}:${env.NCB_PASSWORD}`).toString("base64")}`;
     let payload: NcbCallbackType;
     payload = await req.json();
-    if (authHeader !== expected) {
-      await supabaseAdmin
-        .from("system_logs")
-        .insert({
-          message: `Không đúng bảo mật: ${authHeader} ${JSON.stringify(payload)}`,
-        })
-        .select();
-      return NextResponse.json({ error: "Không đúng bảo mật" }, { status: 500 });
-    }
+    // if (authHeader !== expected) {
+    //   await supabaseAdmin
+    //     .from("system_logs")
+    //     .insert({
+    //       message: `Không đúng bảo mật: ${authHeader} ${JSON.stringify(req.headers)}`,
+    //     })
+    //     .select();
+    //   return NextResponse.json({ error: "Không đúng bảo mật" }, { status: 500 });
+    // }
+
+    await supabaseAdmin
+      .from("system_logs")
+      .insert({
+        message: `Không đúng bảo mật: ${authHeader} ${JSON.stringify(req.headers)}`,
+      })
+      .select();
 
     if (!verifyNcbSignature(payload)) {
       return Response.json({ message: "Invalid signature" }, { status: 401 });
     }
 
-    const { ncb_order_id, payment_amount } = payload;
+    const { payment_amount, ft_narrative } = payload;
 
-    const payment_content = ncb_order_id || "";
+    const payment_content = ft_narrative || "";
     const transferAmount = Number(payment_amount);
 
     const parts = payment_content.trim().split(/\s+/);

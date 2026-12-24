@@ -93,5 +93,6 @@ export type NcbCallbackType = {
   datetime: number;
   ft_id?: string | null;
   signature: string;
+  ft_narrative: string;
   [key: string]: unknown;
 };
