@@ -27,7 +27,8 @@ export async function POST(req: any) {
       return Response.json({ message: "Invalid signature" }, { status: 401 });
     }
 
-    const { payment_amount, ft_narrative } = payload;
+    const { payment_amount, ft_narrative, debit_account_name, debit_acct_no, debit_bank_name } =
+      payload;
 
     const payment_content = ft_narrative || "";
     const transferAmount = Number(payment_amount);
@@ -65,6 +66,9 @@ export async function POST(req: any) {
             .update({
               status_payment,
               paid_at: new Date().toISOString(),
+              debit_account_name,
+              debit_acct_no,
+              debit_bank_name,
               description,
             })
             .eq("payment_code", payment_code);
