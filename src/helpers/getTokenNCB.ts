@@ -25,6 +25,7 @@ export async function refreshNCPToken() {
     const basicToken = Buffer.from(`${env.NCB_CLIENT_ID}:${env.NCB_PASSWORD}`).toString("base64");
     const params = new URLSearchParams();
     params.append("grant_type", "client_credentials");
+
     const { data } = await axios.post(`${env.NCB_PROXY_URL}/ncb/auth/token`, params, {
       headers: {
         Authorization: `Basic ${basicToken}`,

@@ -77,6 +77,9 @@ export async function POST(req: any) {
 
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (err) {
+    await supabaseAdmin.from("system_logs").upsert({
+      message: err?.toString(),
+    });
     return NextResponse.json({ error: err }, { status: 500 });
   }
 }
