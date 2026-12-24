@@ -5,8 +5,8 @@ export const getOrderDetail = async (thirdPartyCode: string) => {
   try {
     const { data } = await apiServer.post(GET_ORDER_DETAIL_BY_CODE, { thirdPartyCode });
 
-    return data || [];
+    return data;
   } catch (error) {
-    return [];
+    return { data: [] };
   }
 };
