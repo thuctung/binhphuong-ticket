@@ -40,7 +40,7 @@ export default function OrderSuccessController({ code, orders }: OrderSuccessCon
       clearCart();
     }
   }, [orders]);
-
+  console.log("orders", orders);
   return (
     <main className="relative min-h-screen overflow-hidden bg-stone-100 px-4 py-10 text-slate-900 sm:py-16">
       <div
