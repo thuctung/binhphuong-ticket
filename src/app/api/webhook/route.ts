@@ -1,6 +1,8 @@
 import { DB_TABLE_NAME, STATUS_COMMON_TYPE, TYPE_TRANSFER } from "@/commons/constant";
 import { env } from "@/lib/env";
+import { verifyNcbSignature } from "@/lib/ncb";
 import { supabaseAdmin } from "@/lib/supabase/server";
+import { NcbCallbackType } from "@/types";
 import { NextResponse } from "next/server";
 
 const secret = env.NCB_PAY_SECRET_KEY;
@@ -13,10 +15,14 @@ export async function POST(req: any) {
     if (basicToken !== authenWebhook) {
       return NextResponse.json({ error: "Không đúng bảo mật" }, { status: 500 });
     }
+    let payload: NcbCallbackType;
+    payload = await req.json();
 
-    const body = await req.json();
+    if (!verifyNcbSignature(payload)) {
+      return Response.json({ message: "Invalid signature" }, { status: 401 });
+    }
 
-    const { ncb_order_id, payment_amount, signature } = body;
+    const { ncb_order_id, payment_amount } = payload;
 
     const payment_content = ncb_order_id || "";
     const transferAmount = Number(payment_amount);

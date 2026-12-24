@@ -32,6 +32,7 @@ const schema = z.object({
   NCB_PARTNER_ID: z.string().min(1),
 
   NCB_PAY_SECRET_KEY: z.string().min(1),
+  NCB_RS_PUBLIC_KEY: z.string().min(1),
 });
 
 export const env = schema.parse({
@@ -69,6 +70,7 @@ export const env = schema.parse({
   NCB_ACCT: process.env.NCB_ACCT,
   NCB_CIF: process.env.NCB_CIF,
   NCB_PARTNER_ID: process.env.NCB_PARTNER_ID,
+  NCB_RS_PUBLIC_KEY: process.env.NCB_RS_PUBLIC_KEY,
 });
 
 export const profileSchema = z.object({

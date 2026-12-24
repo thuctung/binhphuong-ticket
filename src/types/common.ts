@@ -85,3 +85,13 @@ export type UpdatePaymentStatusType = {
   orderCode: string;
   status: string;
 };
+
+export type NcbCallbackType = {
+  merchant_order_id?: string | null;
+  ncb_order_id?: string | null;
+  payment_amount: number;
+  datetime: number;
+  ft_id?: string | null;
+  signature: string;
+  [key: string]: unknown;
+};
