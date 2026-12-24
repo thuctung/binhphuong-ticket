@@ -8,12 +8,10 @@ import { NextResponse } from "next/server";
 const secret = env.NCB_PAY_SECRET_KEY;
 
 export async function POST(req: any) {
-  let paymenCode = "";
   try {
-    const authHeader = req.headers.get("authorization") ?? "";
-    const expected = `Basic ${Buffer.from(`${env.NCB_CLIENT_ID}:${env.NCB_PASSWORD}`).toString("base64")}`;
-    let payload: NcbCallbackType;
-    payload = await req.json();
+    // const authHeader = req.headers.get("authorization") ?? "";
+    // const expected = `Basic ${Buffer.from(`${env.NCB_CLIENT_ID}:${env.NCB_PASSWORD}`).toString("base64")}`;
+
     // if (authHeader !== expected) {
     //   await supabaseAdmin
     //     .from("system_logs")
@@ -23,14 +21,8 @@ export async function POST(req: any) {
     //     .select();
     //   return NextResponse.json({ error: "Không đúng bảo mật" }, { status: 500 });
     // }
-
-    await supabaseAdmin
-      .from("system_logs")
-      .insert({
-        message: `Không đúng bảo mật: ${authHeader} ${JSON.stringify(req.headers)}`,
-      })
-      .select();
-
+    let payload: NcbCallbackType;
+    payload = await req.json();
     if (!verifyNcbSignature(payload)) {
       return Response.json({ message: "Invalid signature" }, { status: 401 });
     }
@@ -42,7 +34,6 @@ export async function POST(req: any) {
 
     const parts = payment_content.trim().split(/\s+/);
     const payment_code = parts[0];
-    paymenCode = payment_code;
     let resMessage = "";
 
     if (payment_code) {
@@ -94,31 +85,13 @@ export async function POST(req: any) {
 
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.stack || err.message : String(err);
-
-    console.error("[CATCH ERROR]", message);
-
-    try {
-      const result = await supabaseAdmin
-        .from("system_logs")
-        .insert({
-          message,
-        })
-        .select();
-
-      console.log("[DB INSERT RESULT]", JSON.stringify(result));
-
-      if (result.error) {
-        console.error("[DB INSERT FAILED]", {
-          code: result.error.code,
-          message: result.error.message,
-          details: result.error.details,
-          hint: result.error.hint,
-        });
-      }
-    } catch (dbErr) {
-      console.error("[DB EXCEPTION]", dbErr);
-    }
+    // const message = err instanceof Error ? err.stack || err.message : String(err);
+    // await supabaseAdmin
+    //   .from("system_logs")
+    //   .insert({
+    //     message,
+    //   })
+    //   .select();
 
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
