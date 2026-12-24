@@ -14,8 +14,15 @@ export async function POST(req: any) {
     const basicToken = Buffer.from(`${env.NCB_CLIENT_ID}:${env.NCB_PASSWORD}`).toString("base64");
 
     if (basicToken !== authenWebhook) {
+      await supabaseAdmin
+        .from("system_logs")
+        .insert({
+          message: `Không đúng bảo mật: ${authenWebhook}`,
+        })
+        .select();
       return NextResponse.json({ error: "Không đúng bảo mật" }, { status: 500 });
     }
+
     let payload: NcbCallbackType;
     payload = await req.json();
 
@@ -81,33 +88,33 @@ export async function POST(req: any) {
     }
 
     return NextResponse.json({ success: true }, { status: 200 });
-  } catch (err) {
-    const { data, error: logError } = await supabaseAdmin
-      .from("system_logs")
-      .insert({
-        message: err instanceof Error ? (err.stack ?? err.message) : String(err),
-      })
-      .select();
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.stack || err.message : String(err);
 
-    console.error("Original error:", err);
-    console.error("Supabase log error:", logError);
-    console.log("Log inserted:", data);
+    console.error("[CATCH ERROR]", message);
 
-    await supabaseAdmin
-      .from(DB_TABLE_NAME.ORDERS)
-      .update({
-        status_payment: "SUCCESS",
-        paid_at: new Date().toISOString(),
-        description: "lÔI THANH TOÁN",
-      })
-      .eq("payment_code", paymenCode);
+    try {
+      const result = await supabaseAdmin
+        .from("system_logs")
+        .insert({
+          message,
+        })
+        .select();
 
-    return NextResponse.json(
-      {
-        error: err instanceof Error ? err.message : String(err),
-        logError,
-      },
-      { status: 500 }
-    );
+      console.log("[DB INSERT RESULT]", JSON.stringify(result));
+
+      if (result.error) {
+        console.error("[DB INSERT FAILED]", {
+          code: result.error.code,
+          message: result.error.message,
+          details: result.error.details,
+          hint: result.error.hint,
+        });
+      }
+    } catch (dbErr) {
+      console.error("[DB EXCEPTION]", dbErr);
+    }
+
+    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }
